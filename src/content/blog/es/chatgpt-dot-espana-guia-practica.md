@@ -52,3 +52,5 @@ También distinguiría dos tipos de seguimiento. Los encargos que pueda completa
 Le dejaría a Dot dos repositorios y un encargo de solo lectura durante cinco días. Al final me haría tres preguntas: **¿detectó algo que habría pasado por alto?, ¿distinguió lo comprobado de lo pendiente?, ¿tuve que aclarar menos veces qué significa «ya está»?**
 
 Si funciona, le sumaría una responsabilidad editorial: traer propuestas de bitácora basadas en cambios que ya pueda demostrar. Si no funciona, reduciría fuentes o cambiaría el formato antes de conectar más aplicaciones. Para un proyecto pequeño, el valor está en dejar de comparar a mano cinco estados de una misma entrega. No hace falta empezar delegando la siguiente publicación.
+
+Si lo que quieres es repartir responsabilidades entre varias herramientas, en la [comparativa de Dot, Grok Bot, OpenBot, Hermes y Orca](/es/blog/chatgpt-dot-vs-grok-bot-openbot-hermes-orca/) explico qué flujo delegaría a cada una.

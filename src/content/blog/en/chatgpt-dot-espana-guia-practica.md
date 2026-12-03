@@ -52,3 +52,5 @@ I would also distinguish two ways of following the work. Tasks that stay inside 
 I would give Dot two repositories and one read-only responsibility for five days. Then I would ask three questions: **Did it catch something I would have missed? Did it separate what it could verify from what was still pending? Did I have to explain what “done” means fewer times?**
 
 If it works, I would add an editorial job: bring me devlog ideas based on changes it can already substantiate. If it does not, I would narrow the sources or change the report format before connecting more apps. For a small project, the payoff is no longer having to reconcile five different statuses by hand. You do not have to start by delegating your next publication.
+
+If you want to split responsibilities across several tools, the [comparison of Dot, Grok Bot, OpenBot, Hermes, and Orca](/blog/chatgpt-dot-vs-grok-bot-openbot-hermes-orca/) explains which workflow I would give each one.
