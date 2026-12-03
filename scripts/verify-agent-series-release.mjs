@@ -1,5 +1,5 @@
 /**
- * Deployment smoke test for ArceApps' five-part ES/EN agent series.
+ * Deployment smoke test for ArceApps' ES/EN agent articles (original five-part series and follow-ups).
  *
  * Runs on GitHub-hosted runner AFTER successful Pages deployment. An article
  * is expected at the canonical route only on/after its Europe/Madrid pubDate.
@@ -16,6 +16,8 @@ const episodes = [
   ['2026-11-11', 'mcp-acp-a2a-agent-protocols'],
   ['2026-11-14', 'multi-provider-coding-agent-workflow'],
   ['2026-11-17', 'multi-agent-routing-cost-control'],
+  ['2026-11-19', 'openbot-mausbot-persistent-assistants-2026'],
+  ['2026-11-19', 'openbot-workflows-agent-teams-guide-2026'],
 ];
 const checks = episodes.flatMap(([date, slug]) =>
   ['es', 'en'].map(lang => ({
