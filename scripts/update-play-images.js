@@ -3,6 +3,7 @@ import path from 'path';
 import matter from 'gray-matter';
 import gplay from 'google-play-scraper';
 import { fileURLToPath } from 'url';
+import { canRefreshReleaseMetadata } from './play-release-metadata.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -79,14 +80,20 @@ async function processFile(filePath) {
       updated = true;
     }
 
+    // Keep version and date together when a regional store response is stale.
+    const refreshReleaseMetadata = canRefreshReleaseMetadata(data.version, appInfo.version);
+    if (!refreshReleaseMetadata) {
+      console.log(`[SKIP] Keeping confirmed release metadata for ${appId} (lang: ${lang}).`);
+    }
+
     // Update version
-    if (appInfo.version && appInfo.version !== data.version) {
+    if (refreshReleaseMetadata && appInfo.version && appInfo.version !== data.version) {
       data.version = appInfo.version;
       updated = true;
     }
 
     // Update lastUpdated
-    if (appInfo.updated) {
+    if (refreshReleaseMetadata && appInfo.updated) {
         const date = new Date(appInfo.updated);
         // Format to something like "Jul 23, 2025" or "23 Jul 2025"
         // Let's use the native date formatter based on lang

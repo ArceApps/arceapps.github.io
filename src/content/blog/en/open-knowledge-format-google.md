@@ -204,7 +204,7 @@ We developers were already managing our documentation this way: plain markdown f
 
 ### 7.2 The turning point: Karpathy's LLM Wiki pattern
 
-In late 2024, Andrej Karpathy (former Director of AI at Tesla, co-founder of OpenAI) published a gist proposing what he named the **"LLM Wiki pattern"**:
+On April 4, 2026, Andrej Karpathy (former Director of AI at Tesla, co-founder of OpenAI) published a gist proposing what he named the **"LLM Wiki pattern"**:
 
 The core idea was to keep the curated knowledge and operational instructions of a software project in a dedicated folder of plain markdown files inside the codebase repository. This allowed coding agents and language models to read the project's documentation in the exact same way a human developer reads `README.md` or `CONTRIBUTING.md` to understand system architecture.
 
@@ -398,7 +398,7 @@ I would love to hear your thoughts in the comments section below:
 
 *   **Google Cloud Platform:** [Official OKF Specification Repository (knowledge-catalog) on GitHub](https://github.com/GoogleCloudPlatform/knowledge-catalog)
 *   **Google Cloud Blog:** [Official Open Knowledge Format Announcement (June 12, 2026)](https://cloud.google.com/blog/)
-*   **Andrej Karpathy:** [Original 'LLM Wiki' Gist (December 2024)](https://gist.github.com/karpathy)
+*   **Andrej Karpathy:** [Original ‘LLM Wiki’ gist (April 4, 2026)](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
 *   **ArceApps Blog:** [Guide to Implementing the AGENTS.md Standard](file:///home/arceappspc/Projects/ArceApps/arceapps.github.io/src/content/blog/en/agents-md-estandar.md)
 *   **ArceApps Blog:** [Effective Context Engineering for Language Models](file:///home/arceappspc/Projects/ArceApps/arceapps.github.io/src/content/blog/en/contexto-efectivo-ia.md)
 *   **ArceApps Blog:** [Managing Markdown Knowledge with Obsidian for Developers](file:///home/arceappspc/Projects/ArceApps/arceapps.github.io/src/content/blog/en/obsidian-desarrolladores.md)

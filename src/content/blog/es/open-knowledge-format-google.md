@@ -204,7 +204,7 @@ Los desarrolladores y creadores ya estructurábamos nuestros wikis de esta maner
 
 ### 7.2 La conversación cambió con Karpathy
 
-A finales de 2024, Andrej Karpathy (ex-Tesla, ex-OpenAI) publicó un gist que encendió la chispa en la comunidad de desarrollo de IA. En él proponía lo que llamó el **"LLM Wiki pattern"**:
+El 4 de abril de 2026, Andrej Karpathy (ex-Tesla, ex-OpenAI) publicó un gist que popularizó el enfoque en la comunidad de desarrollo de IA. En él proponía lo que llamó el **"LLM Wiki pattern"**:
 
 La idea consistía en mantener todo el conocimiento curado e instrucciones de un proyecto de software en un directorio de archivos Markdown dentro del propio repositorio de código. De este modo, los agentes de codificación y modelos de lenguaje podrían leer ese directorio de la misma manera que un desarrollador humano lee la documentación técnica (`README.md` o `CONTRIBUTING.md`) para entender cómo funciona la arquitectura de un sistema.
 
@@ -398,7 +398,7 @@ Me interesa mucho conocer tu opinión y abrir la conversación en la sección de
 
 *   **Google Cloud Platform:** [Repositorio Oficial de la Especificación OKF (knowledge-catalog) en GitHub](https://github.com/GoogleCloudPlatform/knowledge-catalog)
 *   **Google Cloud Blog:** [Anuncio oficial del lanzamiento de Open Knowledge Format (12 de junio de 2026)](https://cloud.google.com/blog/)
-*   **Andrej Karpathy:** [Gist original sobre el patrón 'LLM Wiki' (Diciembre de 2024)](https://gist.github.com/karpathy)
+*   **Andrej Karpathy:** [Gist original sobre el patrón «LLM Wiki» (4 de abril de 2026)](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
 *   **ArceApps Blog:** [Guía de Implementación del Estándar AGENTS.md](file:///home/arceappspc/Projects/ArceApps/arceapps.github.io/src/content/blog/es/agents-md-estandar.md)
 *   **ArceApps Blog:** [Ingeniería de Contexto Efectiva para Modelos de Lenguaje](file:///home/arceappspc/Projects/ArceApps/arceapps.github.io/src/content/blog/es/contexto-efectivo-ia.md)
 *   **ArceApps Blog:** [La gestión del conocimiento en Markdown con Obsidian para Desarrolladores](file:///home/arceappspc/Projects/ArceApps/arceapps.github.io/src/content/blog/es/obsidian-desarrolladores.md)

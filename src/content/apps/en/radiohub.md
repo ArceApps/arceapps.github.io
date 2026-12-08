@@ -20,8 +20,8 @@ screenshots:
   - /images/apps/radiohub/en/screenshot_countries.png
   - /images/apps/radiohub/en/screenshot_timer.png
   - /images/apps/radiohub/en/screenshot_equalizer.png
-lastUpdated: 2 Jul 2026
-version: 1.0.0
+lastUpdated: Dec 5, 2026
+version: 1.9.2
 ---
 
 <!-- ABOUT_START -->
