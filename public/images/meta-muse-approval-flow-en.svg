@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" viewBox="0 0 620 702" role="img" aria-labelledby="title description">
+<title id="title">From request to verifiable result</title>
+<desc id="description">Conceptual diagram: Muse prepares the work; an outside action has a separate check.</desc>
+<rect width="620" height="702" rx="20" fill="#f3f8f6"/>
+<text x="310" y="52" text-anchor="middle" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="#18363c">From request to verifiable result</text>
+<rect x="36" y="76" width="548" height="80" rx="14" fill="#ffffff" stroke="#79aba6" stroke-width="2"/>
+<text x="310" y="108" text-anchor="middle" font-family="system-ui,sans-serif" font-size="25" font-weight="650" fill="#18363c">1 · A bounded request</text>
+<text x="310" y="138" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" font-weight="400" fill="#18363c">Outcome, sources, and stopping point</text>
+<path d="M310 156V176m-6 -6 6 6 6 -6" fill="none" stroke="#286462" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="183" width="548" height="80" rx="14" fill="#ffffff" stroke="#79aba6" stroke-width="2"/>
+<text x="310" y="215" text-anchor="middle" font-family="system-ui,sans-serif" font-size="25" font-weight="650" fill="#18363c">2 · Plan and check</text>
+<text x="310" y="245" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" font-weight="400" fill="#18363c">Muse gathers information and prepares a proposal</text>
+<path d="M310 263V285m-6 -6 6 6 6 -6" fill="none" stroke="#286462" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="292" width="548" height="48" rx="14" fill="#126562" stroke="#126562" stroke-width="2"/>
+<text x="310" y="323" text-anchor="middle" font-family="system-ui,sans-serif" font-size="23" font-weight="650" fill="#ffffff">Does anything change outside the search?</text>
+<path d="M310 340V352H140V368M310 352H600V523H584" fill="none" stroke="#286462" stroke-width="3"/>
+<rect x="36" y="368" width="548" height="80" rx="14" fill="#ecf8f5" stroke="#79aba6" stroke-width="2"/>
+<text x="310" y="400" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="650" fill="#18363c">Read-only</text>
+<text x="310" y="430" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" font-weight="400" fill="#18363c">Return facts, sources, and uncertainties</text>
+<path d="M140 448H20V637H36" fill="none" stroke="#286462" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="479" width="548" height="88" rx="14" fill="#fff2dc" stroke="#bd7b24" stroke-width="2"/>
+<text x="310" y="514" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="650" fill="#18363c">Outside action</text>
+<text x="310" y="546" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" font-weight="400" fill="#18363c">Sentinel allows, denies, or asks for approval</text>
+<path d="M310 567V590m-6 -6 6 6 6 -6" fill="none" stroke="#286462" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="597" width="548" height="80" rx="14" fill="#ffffff" stroke="#79aba6" stroke-width="2"/>
+<text x="310" y="629" text-anchor="middle" font-family="system-ui,sans-serif" font-size="25" font-weight="650" fill="#18363c">3 · Verify the result</text>
+<text x="310" y="660" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" font-weight="400" fill="#18363c">Distinguish a proposal, an action, and a receipt</text>
+</svg>

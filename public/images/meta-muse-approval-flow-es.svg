@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="es" viewBox="0 0 620 702" role="img" aria-labelledby="title description">
+<title id="title">De encargo a resultado verificable</title>
+<desc id="description">Diagrama conceptual: Muse prepara el trabajo; una acción externa tiene su propio control.</desc>
+<rect width="620" height="702" rx="20" fill="#f3f8f6"/>
+<text x="310" y="52" text-anchor="middle" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="#18363c">De encargo a resultado verificable</text>
+<rect x="36" y="76" width="548" height="80" rx="14" fill="#ffffff" stroke="#79aba6" stroke-width="2"/>
+<text x="310" y="108" text-anchor="middle" font-family="system-ui,sans-serif" font-size="25" font-weight="650" fill="#18363c">1 · Encargo con límites</text>
+<text x="310" y="138" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" font-weight="400" fill="#18363c">Objetivo, fuentes y punto de cierre</text>
+<path d="M310 156V176m-6 -6 6 6 6 -6" fill="none" stroke="#286462" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="183" width="548" height="80" rx="14" fill="#ffffff" stroke="#79aba6" stroke-width="2"/>
+<text x="310" y="215" text-anchor="middle" font-family="system-ui,sans-serif" font-size="25" font-weight="650" fill="#18363c">2 · Plan y consulta</text>
+<text x="310" y="245" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" font-weight="400" fill="#18363c">Muse reúne información y prepara una propuesta</text>
+<path d="M310 263V285m-6 -6 6 6 6 -6" fill="none" stroke="#286462" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="292" width="548" height="48" rx="14" fill="#126562" stroke="#126562" stroke-width="2"/>
+<text x="310" y="323" text-anchor="middle" font-family="system-ui,sans-serif" font-size="23" font-weight="650" fill="#ffffff">¿Cambia algo fuera de la consulta?</text>
+<path d="M310 340V352H140V368M310 352H600V523H584" fill="none" stroke="#286462" stroke-width="3"/>
+<rect x="36" y="368" width="548" height="80" rx="14" fill="#ecf8f5" stroke="#79aba6" stroke-width="2"/>
+<text x="310" y="400" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="650" fill="#18363c">Solo lectura</text>
+<text x="310" y="430" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" font-weight="400" fill="#18363c">Entrega datos, fuentes y dudas</text>
+<path d="M140 448H20V637H36" fill="none" stroke="#286462" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="479" width="548" height="88" rx="14" fill="#fff2dc" stroke="#bd7b24" stroke-width="2"/>
+<text x="310" y="514" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="650" fill="#18363c">Acción externa</text>
+<text x="310" y="546" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" font-weight="400" fill="#18363c">Sentinel permite, bloquea o solicita aprobación</text>
+<path d="M310 567V590m-6 -6 6 6 6 -6" fill="none" stroke="#286462" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="597" width="548" height="80" rx="14" fill="#ffffff" stroke="#79aba6" stroke-width="2"/>
+<text x="310" y="629" text-anchor="middle" font-family="system-ui,sans-serif" font-size="25" font-weight="650" fill="#18363c">3 · Verifica el resultado</text>
+<text x="310" y="660" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" font-weight="400" fill="#18363c">Distingue propuesta, acción y comprobante</text>
+</svg>
