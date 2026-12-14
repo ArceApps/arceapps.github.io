@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" role="img" aria-labelledby="title-es desc-es">
+  <title id="title-es">Ciclo continuo de Stitch Loop</title>
+  <desc id="desc-es">Esquema editorial del flujo de Stitch Loop: Loops continuos, Tasks con evidencias, Solutions comparadas y Coding Tasks que abren Pull Requests en GitHub, conectados a canales como web chat, Slack, Google Chat y disparadores.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111c2e"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#018786"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9800"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb923c"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="620" rx="24" fill="url(#bg)"/>
+  <rect x="16" y="16" width="1088" height="588" rx="18" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="56" y="64" fill="#2dd4bf" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" letter-spacing="1.6">ESQUEMA EDITORIAL · ARQUITECTURA DE FLUJO</text>
+  <text x="56" y="98" fill="#f8fafc" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="26" font-weight="700">El ciclo continuo de Stitch Loop: de objetivo a Pull Request</text>
+
+  <!-- Step 1: Loops -->
+  <g transform="translate(56, 140)">
+    <rect width="224" height="260" rx="16" fill="#0f172a" stroke="#018786" stroke-width="2"/>
+    <rect x="16" y="16" width="84" height="26" rx="13" fill="url(#tealGrad)"/>
+    <text x="58" y="34" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">1. LOOPS</text>
+    <text x="16" y="72" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700">Objetivos continuos</text>
+    <text x="16" y="102" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="13">• Accesibilidad (WCAG 2.2)</text>
+    <text x="16" y="124" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="13">• Rendimiento y latencia</text>
+    <text x="16" y="146" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="13">• Seguridad y CI/CD</text>
+    <text x="16" y="168" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="13">• Loops personalizados</text>
+    <line x1="16" y1="190" x2="208" y2="190" stroke="#1e293b" stroke-width="1"/>
+    <text x="16" y="214" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">Autonomía configurable:</text>
+    <text x="16" y="236" fill="#2dd4bf" font-family="Inter, system-ui, sans-serif" font-size="12">Sugerencias · PRs · Auto</text>
+  </g>
+
+  <!-- Arrow 1->2 -->
+  <line x1="286" y1="270" x2="316" y2="270" stroke="#2dd4bf" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+
+  <!-- Step 2: Tasks -->
+  <g transform="translate(324, 140)">
+    <rect width="224" height="260" rx="16" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+    <rect x="16" y="16" width="84" height="26" rx="13" fill="#1e293b" stroke="#2dd4bf" stroke-width="1"/>
+    <text x="58" y="34" text-anchor="middle" fill="#2dd4bf" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">2. TASKS</text>
+    <text x="16" y="72" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700">Hallazgos trazables</text>
+    <text x="16" y="102" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="13">• Inspección real del repo</text>
+    <text x="16" y="124" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="13">• Prioridad P0 – P3</text>
+    <text x="16" y="146" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="13">• Altitud: estrategia,</text>
+    <text x="26" y="164" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="13">diseño o implementación</text>
+    <line x1="16" y1="190" x2="208" y2="190" stroke="#1e293b" stroke-width="1"/>
+    <text x="16" y="214" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">Salida verificable:</text>
+    <text x="16" y="236" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12">Evidencias + informe</text>
+  </g>
+
+  <!-- Arrow 2->3 -->
+  <line x1="554" y1="270" x2="584" y2="270" stroke="#2dd4bf" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+
+  <!-- Step 3: Solutions -->
+  <g transform="translate(592, 140)">
+    <rect width="224" height="260" rx="16" fill="#0f172a" stroke="#FF9800" stroke-width="2"/>
+    <rect x="16" y="16" width="112" height="26" rx="13" fill="url(#orangeGrad)"/>
+    <text x="72" y="34" text-anchor="middle" fill="#0b1220" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">3. SOLUTIONS</text>
+    <text x="16" y="72" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700">Propuestas evaluadas</text>
+    <text x="16" y="102" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="13">• Matriz: valor, alcance</text>
+    <text x="26" y="120" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="13">y riesgo técnico</text>
+    <text x="16" y="144" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="13">• Especificación previa</text>
+    <text x="16" y="168" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="13">• Enlace a Stitch Design</text>
+    <line x1="16" y1="190" x2="208" y2="190" stroke="#1e293b" stroke-width="1"/>
+    <text x="16" y="214" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">Decisión humana:</text>
+    <text x="16" y="236" fill="#fb923c" font-family="Inter, system-ui, sans-serif" font-size="12">Elegir opción antes del PR</text>
+  </g>
+
+  <!-- Arrow 3->4 -->
+  <line x1="822" y1="270" x2="852" y2="270" stroke="#fb923c" stroke-width="2.5" marker-end="url(#arrowOrange)"/>
+
+  <!-- Step 4: Coding Tasks & PRs -->
+  <g transform="translate(860, 140)">
+    <rect width="204" height="260" rx="16" fill="#0f172a" stroke="#018786" stroke-width="2"/>
+    <rect x="16" y="16" width="136" height="26" rx="13" fill="url(#tealGrad)"/>
+    <text x="84" y="34" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">4. CODING &amp; PRs</text>
+    <text x="16" y="72" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700">Código y revisión</text>
+    <text x="16" y="102" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="13">• Rama aislada</text>
+    <text x="16" y="124" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="13">• Pull Request en GitHub</text>
+    <text x="16" y="146" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="13">• Diff + checks de CI</text>
+    <text x="16" y="168" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="13">• Iteración hasta merge</text>
+    <line x1="16" y1="190" x2="188" y2="190" stroke="#1e293b" stroke-width="1"/>
+    <text x="16" y="214" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">Control final:</text>
+    <text x="16" y="236" fill="#2dd4bf" font-family="Inter, system-ui, sans-serif" font-size="12">Tu revisión y merge</text>
+  </g>
+
+  <!-- Feedback Loop Arrow from Step 4 back to Step 1 -->
+  <path d="M 962 400 L 962 446 Q 962 462 946 462 L 184 462 Q 168 462 168 446 L 168 412" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrowTeal)"/>
+  <rect x="405" y="446" width="310" height="30" rx="15" fill="#0f172a" stroke="#018786" stroke-width="1.2"/>
+  <text x="560" y="466" text-anchor="middle" fill="#2dd4bf" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600">Retroalimentación continua: métricas y salud del repo</text>
+
+  <!-- Bottom Bar: Channels & Integrations -->
+  <g transform="translate(56, 502)">
+    <rect width="1008" height="72" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="24" y="30" fill="#fb923c" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">CANALES, INTEGRACIONES Y DISPARADORES</text>
+    <text x="24" y="54" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="13.5">Web Chat · Slack · Google Chat · GitHub (repos, PRs, CI) · Google Stitch Design · Disparadores programados y por eventos</text>
+  </g>
+</svg>

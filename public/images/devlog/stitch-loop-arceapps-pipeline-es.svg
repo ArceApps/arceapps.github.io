@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-labelledby="devlog-title-es devlog-desc-es">
+  <title id="devlog-title-es">Integración de Stitch Loop en ArceApps/web-portfolio</title>
+  <desc id="devlog-desc-es">Esquema editorial que muestra la conexión de Stitch Loop al repositorio ArceApps/web-portfolio (rama main) y https://arceapps.com, los tres loops iniciales en modo CREATE_SUGGESTIONS, las convenciones del repo (AGENTS.md, bots, skills) y la validación en content-ci.yml.</desc>
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111c2e"/>
+    </linearGradient>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb923c"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="560" rx="24" fill="url(#bg2)"/>
+  <rect x="16" y="16" width="1088" height="528" rx="18" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="52" y="60" fill="#2dd4bf" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.5">ESQUEMA EDITORIAL · INTEGRACIÓN EN ARCEAPPS/WEB-PORTFOLIO (2026-12-14)</text>
+  <text x="52" y="94" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="25" font-weight="700">Cómo encaja Stitch Loop con las skills y el CI del portafolio</text>
+
+  <!-- Left Column: Workspace & Loops -->
+  <g transform="translate(52, 128)">
+    <rect width="310" height="372" rx="16" fill="#0f172a" stroke="#018786" stroke-width="2"/>
+    <text x="20" y="34" fill="#2dd4bf" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1">WORKSPACE STITCH LOOP</text>
+    <text x="20" y="60" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700">Contexto conectado</text>
+    <rect x="20" y="74" width="270" height="54" rx="10" fill="#162235" stroke="#1e293b"/>
+    <text x="32" y="97" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">ArceApps/web-portfolio (main)</text>
+    <text x="32" y="117" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="12.5">Contexto público: arceapps.com</text>
+
+    <text x="20" y="158" fill="#fb923c" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="0.8">3 LOOPS · MODO CREATE_SUGGESTIONS</text>
+
+    <rect x="20" y="172" width="270" height="54" rx="10" fill="#162235" stroke="#018786" stroke-width="1"/>
+    <text x="32" y="195" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">1. Ensure Web Accessibility</text>
+    <text x="32" y="214" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="12">Auditoría WCAG 2.2 en frontend/UI</text>
+
+    <rect x="20" y="236" width="270" height="54" rx="10" fill="#162235" stroke="#018786" stroke-width="1"/>
+    <text x="32" y="259" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">2. Optimize System Performance</text>
+    <text x="32" y="278" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="12">Latencia, I/O, payloads y recómputos</text>
+
+    <rect x="20" y="300" width="270" height="54" rx="10" fill="#162235" stroke="#018786" stroke-width="1"/>
+    <text x="32" y="323" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">3. Harden Application Security</text>
+    <text x="32" y="342" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="12">Dependencias, secretos, inputs y CI</text>
+  </g>
+
+  <!-- Arrow Left -> Center -->
+  <line x1="368" y1="314" x2="404" y2="314" stroke="#2dd4bf" stroke-width="2.5" marker-end="url(#arrT)"/>
+
+  <!-- Center Column: Repo Guardrails -->
+  <g transform="translate(412, 128)">
+    <rect width="310" height="372" rx="16" fill="#0f172a" stroke="#FF9800" stroke-width="2"/>
+    <text x="20" y="34" fill="#fb923c" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1">CONTRATO DEL REPOSITORIO</text>
+    <text x="20" y="60" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700">Infraestructura agéntica previa</text>
+
+    <rect x="20" y="78" width="270" height="62" rx="10" fill="#162235" stroke="#334155"/>
+    <text x="32" y="101" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600">AGENTS.md + agents/bots/</text>
+    <text x="32" y="122" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="12">Tono indie, Prior Art, bitácoras y roles</text>
+
+    <rect x="20" y="152" width="270" height="76" rx="10" fill="#162235" stroke="#334155"/>
+    <text x="32" y="175" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600">agents/skills/ &amp; .opencode/</text>
+    <text x="32" y="196" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="12">• write-blog · write-devlog</text>
+    <text x="32" y="214" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="12">• write-blog-seo (reglas intactas)</text>
+
+    <rect x="20" y="240" width="270" height="114" rx="10" fill="#162235" stroke="#FF9800" stroke-width="1"/>
+    <text x="32" y="264" fill="#fb923c" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700">APROBACIÓN HUMANA OBLIGATORIA</text>
+    <text x="32" y="288" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12.5">1. Hallazgos y soluciones antes de editar</text>
+    <text x="32" y="310" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12.5">2. Encargo explícito vía chat para PR</text>
+    <text x="32" y="332" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12.5">3. Auditoría previa a tocar skills</text>
+  </g>
+
+  <!-- Arrow Center -> Right -->
+  <line x1="728" y1="314" x2="764" y2="314" stroke="#fb923c" stroke-width="2.5" marker-end="url(#arrO)"/>
+
+  <!-- Right Column: Verification & CI -->
+  <g transform="translate(772, 128)">
+    <rect width="296" height="372" rx="16" fill="#0f172a" stroke="#018786" stroke-width="2"/>
+    <text x="20" y="34" fill="#2dd4bf" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1">PULL REQUEST &amp; CONTENT CI</text>
+    <text x="20" y="60" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700">Verificación automática</text>
+
+    <rect x="20" y="78" width="256" height="68" rx="10" fill="#162235" stroke="#334155"/>
+    <text x="32" y="101" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600">pnpm test</text>
+    <text x="32" y="121" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="12">Vitest + i18n-parity-check.test.ts</text>
+
+    <rect x="20" y="158" width="256" height="68" rx="10" fill="#162235" stroke="#334155"/>
+    <text x="32" y="181" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600">pnpm build</text>
+    <text x="32" y="201" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="12">Zod schema, OG images y Astro dist/</text>
+
+    <rect x="20" y="238" width="256" height="116" rx="10" fill="#162235" stroke="#018786" stroke-width="1"/>
+    <text x="32" y="261" fill="#2dd4bf" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">content-ci.yml (Visual QA)</text>
+    <text x="32" y="284" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="12.5">• Playwright Chromium</text>
+    <text x="32" y="305" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="12.5">• ES / EN · Móvil / Escritorio</text>
+    <text x="32" y="326" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="12.5">• Tema claro y oscuro</text>
+  </g>
+</svg>
