@@ -10,6 +10,7 @@
     "astro": "astro",
     "news:fetch": "node scripts/fetch-rss.js",
     "apps:update": "node scripts/update-play-images.js",
+    "seo:check": "tsx scripts/seo-audit.ts",
     "test": "vitest run"
   },
   "dependencies": {

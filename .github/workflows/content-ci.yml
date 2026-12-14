@@ -35,6 +35,12 @@ jobs:
           TMPDIR: ${{ runner.temp }}
         run: pnpm test
 
+      - name: SEO audit (changed content files)
+        run: |
+          BASE_BRANCH="${{ github.base_ref || 'main' }}"
+          git fetch --no-tags --depth=1 origin "${BASE_BRANCH}"
+          pnpm seo:check --changed --base "origin/${BASE_BRANCH}"
+
       - name: Scheduled blog release tests
         run: python3 -m unittest discover -s scripts/tests -p 'test_*_blog.py'
 
