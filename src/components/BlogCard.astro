@@ -16,7 +16,7 @@ const t = useTranslations(lang);
 // Format date
 const formattedDate = post.data.pubDate.toLocaleDateString(lang === 'es' ? "es-ES" : "en-US", {
   year: "numeric",
-  month: "long",
+  month: "short",
   day: "numeric",
 });
 
@@ -25,16 +25,16 @@ const href = lang === 'es' ? `/es/blog/${slug}/` : `/blog/${slug}/`;
 const firstTag = post.data.tags?.[0];
 ---
 
-<Card variant="article" class={list ? "sm:flex sm:flex-row" : ""}>
+<Card variant="article" class={list ? "sm:flex sm:flex-row" : "flex flex-col"}>
   <a
     href={href}
     data-astro-prefetch
-    class="absolute inset-0 z-10 rounded-xl focus-visible:ring-4 focus-visible:ring-primary/50 focus-visible:outline-none transition-shadow motion-reduce:transition-none"
+    class="absolute inset-0 z-10 rounded-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 transition-shadow motion-reduce:transition-none"
     aria-label={`${t('common.read_more')} ${post.data.title}`}></a>
 
   {
     post.data.heroImage && (
-      <div class:list={["overflow-hidden bg-gray-100 dark:bg-gray-800", list ? "aspect-video sm:aspect-auto sm:w-64 sm:shrink-0" : "aspect-video w-full"]}>
+      <div class:list={["overflow-hidden bg-surface-subtle dark:bg-dark-surface-subtle", list ? "aspect-video border-b border-border dark:border-dark-border sm:aspect-auto sm:w-64 sm:shrink-0 sm:border-b-0 sm:border-r" : "aspect-video w-full border-b border-border dark:border-dark-border"]}>
         <img
           src={post.data.heroImage}
           alt={post.data.title}
@@ -48,44 +48,45 @@ const firstTag = post.data.tags?.[0];
     )
   }
 
-  <div class:list={["p-6 flex flex-col flex-grow relative z-20 pointer-events-none", list && "min-w-0"]}>
-    <div class="flex items-center gap-2 mb-3">
+  <div class:list={["relative z-20 flex flex-grow flex-col p-6 pointer-events-none", list && "min-w-0"]}>
+    <div class="mb-3 flex items-center gap-2">
       {
         firstTag && (
           <a
             href={lang === 'es' ? `/es/blog/tag/${slugify(firstTag)}/` : `/blog/tag/${slugify(firstTag)}/`}
             data-astro-prefetch
-            class="px-2 py-1 rounded-md bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider whitespace-nowrap hover:bg-primary/20 transition-colors motion-reduce:transition-none relative z-30 pointer-events-auto focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            class="relative z-30 pointer-events-auto whitespace-nowrap rounded border border-primary/25 bg-primary/10 px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none"
           >
-            {firstTag}
+            #{firstTag}
           </a>
         )
       }
-      <span
-        class="text-xs text-on-surface-variant/70 dark:text-dark-on-surface-variant/70 ml-auto"
+      <time
+        datetime={post.data.pubDate.toISOString()}
+        class="ml-auto font-mono text-xs text-on-surface-variant dark:text-dark-on-surface-variant"
       >
         {formattedDate}
-      </span>
+      </time>
     </div>
 
     <h3
-      class="text-xl font-bold mb-3 text-on-surface dark:text-gray-100 group-hover:text-primary transition-colors motion-reduce:transition-none line-clamp-2 pointer-events-none"
+      class="mb-2.5 line-clamp-2 text-lg font-extrabold leading-snug tracking-tight text-on-surface transition-colors group-hover:text-primary motion-reduce:transition-none dark:text-dark-on-surface md:text-xl"
     >
       {post.data.title}
     </h3>
 
     <p
-      class="text-on-surface-variant dark:text-gray-300 text-sm line-clamp-3 mb-4 flex-grow leading-relaxed pointer-events-none"
+      class="mb-4 line-clamp-3 flex-grow text-sm leading-relaxed text-on-surface-variant dark:text-dark-on-surface-variant"
     >
       {post.data.description}
     </p>
 
     <div
-      class="flex items-center text-primary font-medium text-sm mt-auto pointer-events-none"
+      class="mt-auto flex items-center font-mono text-xs font-bold text-primary"
     >
       {t('common.read_more')}
       <span
-        class="material-icons text-base ml-1"
+        class="material-icons ml-1 text-sm"
         aria-hidden="true">arrow_forward</span
       >
     </div>

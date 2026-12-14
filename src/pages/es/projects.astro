@@ -10,12 +10,37 @@ const t = useTranslations(lang);
 const projects = (await getCollection("projects", ({ data, id }) => !data.draft && id.startsWith("es/") && isPublished(data.pubDate))).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 <Layout title={`${t('projects.title')} — ArceApps`} description={t('projects.subtitle')}>
-  <main class="mx-auto max-w-6xl px-4 py-16">
-    <PageIntro eyebrow={t('projects.eyebrow')} title={t('projects.title')} description={t('projects.subtitle')} />
-    {projects.length > 0 ? (
-      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project) => <ProjectCard title={project.data.title} description={project.data.description} heroImage={project.data.heroImage} tags={project.data.tags} pubDate={project.data.pubDate} datePrecision={project.data.datePrecision} slug={project.slug.split('/').pop() ?? ''} kind="project" status={project.data.status} />)}
-      </div>
-    ) : <p class="rounded-3xl border border-border bg-surface-raised p-10 text-center text-on-surface-variant dark:border-dark-border dark:bg-dark-surface-raised dark:text-dark-on-surface-variant">{t('projects.empty')}</p>}
-  </main>
+  <section class="workbench-grid border-b border-border bg-surface-subtle px-4 py-14 dark:border-dark-border dark:bg-dark-surface-subtle md:py-18">
+    <div class="mx-auto max-w-7xl md:px-2">
+      <PageIntro eyebrow={`~/es/projects · ${t('projects.eyebrow')}`} title={t('projects.title')} description={t('projects.subtitle')} />
+    </div>
+  </section>
+
+  <section class="bg-surface py-14 dark:bg-dark-surface md:py-18">
+    <div class="mx-auto max-w-7xl px-4 md:px-6">
+      {projects.length > 0 ? (
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <ProjectCard
+              title={project.data.title}
+              description={project.data.description}
+              heroImage={project.data.heroImage}
+              tags={project.data.tags}
+              technologies={project.data.technologies}
+              pubDate={project.data.pubDate}
+              datePrecision={project.data.datePrecision}
+              slug={project.slug.split('/').pop() ?? ''}
+              kind="project"
+              status={project.data.status}
+              repositoryUrl={project.data.repositoryUrl}
+            />
+          ))}
+        </div>
+      ) : (
+        <p class="rounded-xl border border-border bg-surface-raised p-10 text-center text-on-surface-variant dark:border-dark-border dark:bg-dark-surface-raised dark:text-dark-on-surface-variant">
+          {t('projects.empty')}
+        </p>
+      )}
+    </div>
+  </section>
 </Layout>

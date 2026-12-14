@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageIntro from "../../components/PageIntro.astro";
 import { getCollection } from "astro:content";
 import seriesData from "../../data/series.json";
 import { isPublished } from "../../utils/publishing";
@@ -31,42 +32,50 @@ export async function getStaticPaths() {
 ---
 
 <Layout title={title} description={series.description_en}>
-  <div class="bg-surface-variant/30 dark:bg-dark-surface-variant/30 py-16">
-    <div class="container mx-auto px-4 max-w-4xl text-center">
-      <h1 class="text-4xl md:text-5xl font-bold text-on-surface dark:text-dark-on-surface mb-4">
-        {series.name_en}
-      </h1>
-      <p class="text-lg text-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl mx-auto">
-        {series.description_en}
-      </p>
+  <section class="workbench-grid border-b border-border bg-surface py-16 dark:border-dark-border dark:bg-dark-surface md:py-20">
+    <div class="container mx-auto max-w-4xl px-4">
+      <div class="mb-6">
+        <Breadcrumbs items={breadcrumbItems} />
+      </div>
+      <PageIntro
+        eyebrow={`/series/${slug}`}
+        title={series.name_en}
+        description={series.description_en}
+        align="left"
+      />
     </div>
-  </div>
+  </section>
 
-  <div class="container mx-auto px-4 max-w-4xl py-16">
-    <Breadcrumbs items={breadcrumbItems} />
-
-    <div class="mt-8 space-y-6">
-      {seriesPosts.map((post) => {
+  <div class="container mx-auto max-w-4xl px-4 py-14 md:py-16">
+    <div class="space-y-4">
+      {seriesPosts.map((post, index) => {
         const cleanSlug = post.id.replace("en/", "").replace(".md", "");
+        const step = String(index + 1).padStart(2, "0");
         return (
           <a
             href={`/blog/${cleanSlug}`}
             data-astro-prefetch
-            class="block bg-surface dark:bg-dark-surface rounded-2xl p-6 border border-gray-200 dark:border-gray-800 shadow-sm hover:shadow-md hover:border-primary/30 dark:hover:border-primary/30 transition-all group"
+            class="group flex flex-col gap-3 rounded-xl border border-border bg-surface-raised p-6 transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-dark-border dark:bg-dark-surface-raised sm:flex-row sm:items-start sm:gap-5"
           >
-            <h2 class="text-xl font-bold text-on-surface dark:text-dark-on-surface mb-2 group-hover:text-primary transition-colors">
-              {post.data.title}
-            </h2>
-            <p class="text-sm text-on-surface-variant dark:text-dark-on-surface-variant line-clamp-2 mb-3">
-              {post.data.description}
-            </p>
-            <div class="flex items-center justify-between">
-              <time class="text-xs text-on-surface-variant/60 dark:text-dark-on-surface-variant/60" datetime={post.data.pubDate.toISOString()}>
-                {post.data.pubDate.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
-              </time>
-              <span class="text-sm font-medium text-primary">
-                Read →
-              </span>
+            <span class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-secondary sm:pt-1">
+              [{step}]
+            </span>
+            <div class="min-w-0 flex-1">
+              <h2 class="mb-2 text-xl font-bold tracking-tight text-on-surface transition-colors group-hover:text-primary dark:text-dark-on-surface">
+                {post.data.title}
+              </h2>
+              <p class="mb-4 line-clamp-2 text-sm leading-relaxed text-on-surface-variant dark:text-dark-on-surface-variant">
+                {post.data.description}
+              </p>
+              <div class="flex items-center justify-between border-t border-border pt-3 dark:border-dark-border">
+                <time class="font-mono text-xs uppercase tracking-wider text-on-surface-variant dark:text-dark-on-surface-variant" datetime={post.data.pubDate.toISOString()}>
+                  {post.data.pubDate.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
+                </time>
+                <span class="inline-flex items-center gap-1 font-mono text-xs font-semibold uppercase tracking-wider text-primary">
+                  Read
+                  <span class="material-icons text-sm" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
             </div>
           </a>
         );
@@ -74,9 +83,11 @@ export async function getStaticPaths() {
     </div>
 
     {seriesPosts.length === 0 && (
-      <p class="text-center text-on-surface-variant dark:text-dark-on-surface-variant py-12">
-        No posts found in this series yet.
-      </p>
+      <div class="rounded-xl border border-border bg-surface-raised px-6 py-12 text-center dark:border-dark-border dark:bg-dark-surface-raised">
+        <p class="text-on-surface-variant dark:text-dark-on-surface-variant">
+          No posts found in this series yet.
+        </p>
+      </div>
     )}
   </div>
 </Layout>

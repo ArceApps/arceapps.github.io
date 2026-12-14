@@ -9,11 +9,15 @@ interface Props {
   heroImage?: string;
   realIconUrl?: string;
   tags?: string[];
+  technologies?: string[];
   pubDate: Date;
   datePrecision?: 'exact' | 'approximate';
   slug: string;
   kind?: 'app' | 'project';
   status?: 'active' | 'maintained' | 'archived' | 'experimental';
+  repositoryUrl?: string;
+  googlePlayUrl?: string;
+  demoUrl?: string;
 }
 
 const {
@@ -22,122 +26,166 @@ const {
   heroImage,
   realIconUrl,
   tags = [],
+  technologies = [],
   pubDate,
   datePrecision = 'exact',
   slug,
   kind = 'app',
   status,
+  repositoryUrl,
+  googlePlayUrl,
+  demoUrl,
 } = Astro.props;
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const basePath = kind === 'project' ? 'projects' : 'apps';
 const statusText = status ? (lang === 'es'
-  ? { active: 'Activo', maintained: 'En mantenimiento', archived: 'Archivado', experimental: 'Experimental' }[status]
+  ? { active: 'Activo', maintained: 'Mantenido', archived: 'Archivado', experimental: 'Experimental' }[status]
   : { active: 'Active', maintained: 'Maintained', archived: 'Archived', experimental: 'Experimental' }[status]) : undefined;
 const href = lang === 'es' ? `/es/${basePath}/${slug}` : `/${basePath}/${slug}`;
+const stackItems = (technologies.length > 0 ? technologies : tags).slice(0, 4);
+const formattedDate = pubDate.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', {
+  year: 'numeric',
+  month: 'short',
+});
 ---
 
 <Card
-  href={href}
-  data-astro-prefetch
   variant="app"
-  ariaLabel={title}
+  class="flex flex-col"
 >
-  <!-- Image Area -->
-  <div class="relative h-56 overflow-hidden bg-gray-100 dark:bg-gray-800">
+  <a
+    href={href}
+    data-astro-prefetch
+    aria-label={title}
+    class="absolute inset-0 z-10 rounded-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 transition-shadow motion-reduce:transition-none"
+  ></a>
+
+  <!-- Media Area (degrades cleanly when asset is absent) -->
+  <div class="relative aspect-[16/9] w-full overflow-hidden border-b border-border bg-surface-subtle dark:border-dark-border dark:bg-dark-surface-subtle">
     {
       heroImage ? (
         <img
           src={optimizeGooglePlayImage(heroImage, 800, "width")}
           alt={title}
-          width="400"
-          height="224"
+          width="800"
+          height="450"
           loading="lazy"
           decoding="async"
-          class="w-full h-full object-cover"
+          class="h-full w-full object-cover"
         />
       ) : (
         <div
-          class="w-full h-full flex items-center justify-center text-gray-300 dark:text-gray-700"
+          class="workbench-grid flex h-full w-full flex-col items-center justify-center gap-2 text-on-surface-variant/60 dark:text-dark-on-surface-variant/60"
           aria-hidden="true"
         >
-          <span class="material-icons text-6xl">smartphone</span>
+          <span class="material-icons text-4xl text-primary/60">{kind === 'project' ? 'terminal' : 'smartphone'}</span>
+          <span class="font-mono text-[11px] uppercase tracking-widest">/{basePath}/{slug}</span>
         </div>
       )
     }
-    <div
-      class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60 group-hover:opacity-40 transition-opacity motion-reduce:transition-none"
-      aria-hidden="true"
-    >
-    </div>
 
     {
       realIconUrl && (
-        <div class="absolute top-4 right-4 w-16 h-16 rounded-xl overflow-hidden shadow-lg border-2 border-white/20 backdrop-blur-sm z-10">
+        <div class="absolute bottom-3 left-3 z-10 h-12 w-12 overflow-hidden rounded-xl border border-border-strong bg-surface-raised shadow-md dark:border-dark-border-strong dark:bg-dark-surface-raised">
           <img
             src={optimizeGooglePlayImage(realIconUrl, 128, "square")}
             alt={`${t('apps.icon_alt')} ${title}`}
             loading="lazy"
             decoding="async"
-            width="64"
-            height="64"
-            class="w-full h-full object-cover"
+            width="48"
+            height="48"
+            class="h-full w-full object-cover"
           />
         </div>
       )
     }
 
-    <!-- Tags Overlay -->
-    <div class="absolute bottom-4 left-4 flex flex-wrap gap-2">
-      {
-        tags
-          .slice(0, 2)
-          .map((tag) => (
-            <span class="px-3 py-1 text-xs font-bold bg-white/20 backdrop-blur-md text-white rounded-full border border-white/30">
-              {tag}
-            </span>
-          ))
-      }
-    </div>
+    {statusText && (
+      <span class="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-surface-raised/95 px-2.5 py-1 font-mono text-[11px] font-semibold text-on-surface backdrop-blur-xs dark:border-dark-border-strong dark:bg-dark-surface-raised/95 dark:text-dark-on-surface">
+        <span class:list={["h-1.5 w-1.5 rounded-full", status === 'active' ? 'bg-secondary' : 'bg-primary']} aria-hidden="true"></span>
+        {statusText}
+      </span>
+    )}
   </div>
 
   <!-- Content Area -->
-  <div class="p-8 flex flex-col flex-grow relative">
+  <div class="relative z-20 flex flex-grow flex-col p-6 pointer-events-none">
+    <div class="mb-2 flex items-center justify-between gap-2 font-mono text-[11px] text-on-surface-variant dark:text-dark-on-surface-variant">
+      <span class="uppercase tracking-wider">/{basePath}/{slug}</span>
+      <span class="flex items-center gap-1.5 shrink-0">
+        <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+        {kind === 'project' && datePrecision === 'approximate' && (
+          <span class="text-secondary" title={t('projects.approximate_date')}>~</span>
+        )}
+      </span>
+    </div>
+
     <h2
-      class="text-2xl font-bold mb-3 text-on-surface dark:text-gray-100 group-hover:text-primary group-focus-visible:text-primary transition-colors motion-reduce:transition-none"
+      class="mb-2.5 text-xl font-extrabold tracking-tight text-on-surface transition-colors group-hover:text-primary group-focus-visible:text-primary motion-reduce:transition-none dark:text-dark-on-surface"
     >
       {title}
     </h2>
+
     <p
-      class="text-on-surface-variant dark:text-gray-300 mb-6 line-clamp-3 leading-relaxed flex-grow"
+      class="mb-5 flex-grow line-clamp-3 text-sm leading-relaxed text-on-surface-variant dark:text-dark-on-surface-variant"
     >
       {description}
     </p>
 
+    {stackItems.length > 0 && (
+      <div class="mb-5 flex flex-wrap gap-1.5">
+        {stackItems.map((item) => (
+          <span class="rounded border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] font-medium text-on-surface-variant dark:border-dark-border dark:bg-dark-surface-subtle dark:text-dark-on-surface-variant">
+            {item}
+          </span>
+        ))}
+      </div>
+    )}
+
     <div
-      class="flex items-center justify-between mt-auto pt-6 border-t border-gray-100 dark:border-gray-800"
+      class="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 dark:border-dark-border"
     >
-      <span class="flex flex-wrap items-center gap-2 text-sm font-medium text-on-surface-variant/70 dark:text-dark-on-surface-variant/70">
-        {statusText && <span class="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary dark:text-teal-300">{statusText}</span>}
-        <span class="flex flex-col items-end gap-0.5">
-          <time datetime={pubDate.toISOString()}>
-            {pubDate.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US')}
-          </time>
-          {kind === 'project' && datePrecision === 'approximate' && (
-            <span class="text-[0.65rem] uppercase tracking-wider text-secondary">
-              {t('projects.date_approximate')}
-            </span>
-          )}
-        </span>
-      </span>
-      <span
-        class="flex items-center text-primary font-bold text-sm"
-      >
+      <div class="flex flex-wrap items-center gap-2 pointer-events-auto">
+        {repositoryUrl && (
+          <a
+            href={repositoryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="relative z-30 inline-flex items-center gap-1 rounded-md border border-border bg-surface-subtle px-2.5 py-1 font-mono text-xs font-semibold text-on-surface-variant transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none dark:border-dark-border dark:bg-dark-surface-subtle dark:text-dark-on-surface-variant"
+          >
+            <span class="material-icons text-sm" aria-hidden="true">code</span>
+            {t('apps.code')}
+          </a>
+        )}
+        {googlePlayUrl && (
+          <a
+            href={googlePlayUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="relative z-30 inline-flex items-center gap-1 rounded-md border border-border bg-surface-subtle px-2.5 py-1 font-mono text-xs font-semibold text-on-surface-variant transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none dark:border-dark-border dark:bg-dark-surface-subtle dark:text-dark-on-surface-variant"
+          >
+            <span class="material-icons text-sm" aria-hidden="true">shop</span>
+            Play
+          </a>
+        )}
+        {demoUrl && (
+          <a
+            href={demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="relative z-30 inline-flex items-center gap-1 rounded-md border border-border bg-surface-subtle px-2.5 py-1 font-mono text-xs font-semibold text-on-surface-variant transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none dark:border-dark-border dark:bg-dark-surface-subtle dark:text-dark-on-surface-variant"
+          >
+            <span class="material-icons text-sm" aria-hidden="true">open_in_new</span>
+            Demo
+          </a>
+        )}
+      </div>
+
+      <span class="ml-auto inline-flex items-center font-mono text-xs font-bold text-primary">
         {t('common.read_more')}
-        <span class="material-icons ml-1 text-base" aria-hidden="true"
-          >arrow_forward</span
-        >
+        <span class="material-icons ml-1 text-sm" aria-hidden="true">arrow_forward</span>
       </span>
     </div>
   </div>

@@ -53,39 +53,45 @@ const formattedDate = post.data.pubDate.toLocaleDateString('es-ES', {
   <article class="pt-24 pb-20">
     <div class="container mx-auto px-4 max-w-4xl">
       <!-- Back Link -->
-      <a href="/es/devlog" class="inline-flex items-center text-on-surface-variant dark:text-dark-on-surface-variant hover:text-primary transition-colors mb-8 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded">
-        <span class="material-icons mr-2" aria-hidden="true">arrow_back</span>
+      <a href="/es/devlog" class="inline-flex items-center font-mono text-xs uppercase tracking-wider text-on-surface-variant dark:text-dark-on-surface-variant hover:text-primary transition-colors mb-8 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded">
+        <span class="material-icons mr-1.5 text-base" aria-hidden="true">arrow_back</span>
         {t('common.back')}
       </a>
 
       <!-- Header -->
-      <header class="mb-12 text-center">
-        <div class="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-bold uppercase tracking-wider mb-4">
-           {t('home.building_public')}
+      <header class="mb-10 border-b border-border pb-8 dark:border-dark-border">
+        <div class="mb-4 flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.14em]">
+          <span class="text-secondary">/es/devlog/entrada</span>
+          <span class="rounded border border-primary/25 bg-primary/10 px-2.5 py-0.5 text-primary">
+            {t('home.building_public')}
+          </span>
         </div>
-        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-on-surface dark:text-teal-200 leading-tight">
+        <h1 class="text-3xl md:text-5xl font-bold tracking-tight mb-5 text-on-surface dark:text-dark-on-surface leading-tight">
           {post.data.title}
         </h1>
-        <div class="flex items-center justify-center text-on-surface-variant dark:text-gray-200 text-lg">
-           <span class="material-icons mr-2 text-primary" aria-hidden="true">calendar_today</span>
-           <time datetime={post.data.pubDate.toISOString()}>{formattedDate}</time>
+        <p class="mb-5 text-lg leading-relaxed text-on-surface-variant dark:text-dark-on-surface-variant">
+          {post.data.description}
+        </p>
+        <div class="flex items-center font-mono text-xs uppercase tracking-wider text-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-icons mr-1.5 text-base text-primary" aria-hidden="true">calendar_today</span>
+          <time datetime={post.data.pubDate.toISOString()}>{formattedDate}</time>
         </div>
       </header>
 
       {post.data.heroImage && (
-        <figure class="mx-auto mb-12 max-w-5xl overflow-hidden rounded-3xl border border-border bg-surface-raised shadow-sm dark:border-dark-border dark:bg-dark-surface-raised">
+        <figure class="mx-auto mb-10 max-w-5xl overflow-hidden rounded-xl border border-border bg-surface-raised elevation-1 dark:border-dark-border dark:bg-dark-surface-raised">
           <img src={post.data.heroImage} alt={`Ilustración de portada: ${post.data.title}`} width="1200" height="630" loading="eager" decoding="async" fetchpriority="high" class="h-auto w-full object-contain" />
         </figure>
       )}
       {tocHeadings.length > 0 && (
-        <details class="mb-8 rounded-2xl border border-border bg-surface-raised p-5 dark:border-dark-border dark:bg-dark-surface-raised" open>
-          <summary class="cursor-pointer font-bold text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:text-dark-on-surface">En esta entrada</summary>
-          <nav aria-label="En esta entrada" class="mt-4 grid gap-2 border-t border-border pt-4 dark:border-dark-border sm:grid-cols-2">
-            {tocHeadings.map((heading) => <a href={`#${heading.slug}`} class:list={["rounded-lg px-3 py-2 text-sm text-on-surface-variant hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:text-dark-on-surface-variant", { "ml-3": heading.depth === 3 }]}>{heading.text}</a>)}
+        <details class="mb-8 rounded-xl border border-border bg-surface-raised p-5 dark:border-dark-border dark:bg-dark-surface-raised" open>
+          <summary class="cursor-pointer font-mono text-xs font-semibold uppercase tracking-[0.14em] text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:text-dark-on-surface">En esta entrada</summary>
+          <nav aria-label="En esta entrada" class="mt-4 grid gap-1.5 border-t border-border pt-4 dark:border-dark-border sm:grid-cols-2">
+            {tocHeadings.map((heading) => <a href={`#${heading.slug}`} class:list={["rounded-lg px-3 py-1.5 text-sm text-on-surface-variant hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:text-dark-on-surface-variant", { "ml-3 text-xs": heading.depth === 3 }]}>{heading.text}</a>)}
           </nav>
         </details>
       )}
-      <div class="prose article-prose dark:prose-invert md:prose-lg max-w-none bg-surface dark:bg-dark-surface p-5 md:p-10 rounded-3xl shadow-sm border border-border dark:border-dark-border">
+      <div class="prose article-prose dark:prose-invert md:prose-lg max-w-none bg-surface-raised dark:bg-dark-surface-raised p-6 md:p-10 rounded-xl border border-border dark:border-dark-border">
         <Content />
       </div>
 

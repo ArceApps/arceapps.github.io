@@ -33,17 +33,22 @@ const allPosts = rawBlog
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 
-// Get latest devlog entry
-const latestDevlog = rawDevlog
+// Get latest 3 devlog entries for compact pulse
+const recentDevlogs = rawDevlog
   .filter(({ data, id }) => !data.draft && isPublished(data.pubDate) && id.startsWith(prefix))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())[0];
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+const latestDevlog = recentDevlogs[0];
 
-// Get featured apps and projects
+// Get published apps and projects
 const apps = rawApps
   .filter(({ data, id }) => !data.draft && isPublished(data.pubDate) && id.startsWith(prefix))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-const projects = rawProjects.filter(({ data, id }) => !data.draft && isPublished(data.pubDate) && id.startsWith(prefix));
+const projects = rawProjects
+  .filter(({ data, id }) => !data.draft && isPublished(data.pubDate) && id.startsWith(prefix))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
 const recentWork = [
   ...apps.map((app) => ({ type: 'app' as const, entry: app, pubDate: app.data.pubDate })),
   ...projects.map((project) => ({ type: 'project' as const, entry: project, pubDate: project.data.pubDate })),
@@ -62,8 +67,17 @@ const featuredWork = primaryWork
       realIconUrl: primaryWork.type === 'app' && 'realIconUrl' in primaryWork.entry.data ? (primaryWork.entry.data as { realIconUrl?: string }).realIconUrl : undefined,
       tags: primaryWork.entry.data.tags,
       screenshots: primaryWork.type === 'app' && 'screenshots' in primaryWork.entry.data ? primaryWork.entry.data.screenshots : undefined,
+      googlePlayUrl: primaryWork.type === 'app' && 'googlePlayUrl' in primaryWork.entry.data ? primaryWork.entry.data.googlePlayUrl : undefined,
+      repoUrl: primaryWork.type === 'app' && 'repoUrl' in primaryWork.entry.data ? primaryWork.entry.data.repoUrl : undefined,
     }
   : undefined;
+
+const featuredProjects = projects.slice(0, 3);
+const stats = {
+  apps: apps.length,
+  projects: projects.length,
+  articles: rawBlog.filter(({ data, id }) => !data.draft && isPublished(data.pubDate) && id.startsWith(prefix)).length,
+};
 ---
 
 <Layout title={lang === 'es' ? "ArceApps - Software independiente, Android e IA" : "ArceApps - Independent Software, Android & AI"}>
@@ -78,9 +92,9 @@ const featuredWork = primaryWork
     </script>
   )}
 
-  <HomeHero lang={lang} />
-  <HomeFeaturedWork lang={lang} featuredWork={featuredWork} />
+  <HomeHero lang={lang} stats={stats} />
+  <HomeFeaturedWork lang={lang} featuredWork={featuredWork} projects={featuredProjects} linkPrefix={linkPrefix} />
   <HomeBlog lang={lang} linkPrefix={linkPrefix} posts={allPosts} />
-  <HomeDevlog lang={lang} latestDevlog={latestDevlog} />
-  <HomeCta lang={lang} />
+  <HomeDevlog lang={lang} latestDevlog={latestDevlog} recentDevlogs={recentDevlogs} />
+  <HomeCta lang={lang} linkPrefix={linkPrefix} />
 </Layout>

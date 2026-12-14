@@ -4,57 +4,60 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Brand Colors */
-  --color-primary: #007F7D; /* Accessible teal: >= 4.5:1 with white */
-  --color-primary-strong: #006b6a;
-  --color-secondary: #FF9800; /* Orange */
+  /* Brand Colors — Derived from ArceApps Logo (Studio Purple + Surgical Amber) */
+  --color-primary: #634975; /* WCAG AAA (>= 7.2:1) on light paper and white text */
+  --color-primary-strong: #4F385E;
+  --color-secondary: #D98A1A; /* Surgical warm amber accent */
 
-  /* Semantic Light Theme Tokens */
-  --color-surface: #FFFFFF;
-  --color-surface-subtle: #F4F5F7;
+  /* Semantic Light Theme Tokens — Warm Off-White / Archival Paper */
+  --color-surface: #FAF9F7;
+  --color-surface-subtle: #F3F1ED;
   --color-surface-raised: #FFFFFF;
-  --color-surface-variant: #F4F5F7;
-  --color-content: #1C1B1F;
-  --color-content-muted: #49454F;
-  --color-on-surface: #1C1B1F;
-  --color-on-surface-variant: #49454F;
-  --color-border: #E2E3E5;
-  --color-border-strong: #C7C9CC;
-  --color-focus: #018786;
+  --color-surface-variant: #ECE9E3;
+  --color-content: #18171A;
+  --color-content-muted: #55525C;
+  --color-on-surface: #18171A;
+  --color-on-surface-variant: #55525C;
+  --color-border: #E3DFD9;
+  --color-border-strong: #CBC5BC;
+  --color-focus: #634975;
   --color-focus-contrast: #FFFFFF;
 
-  /* Semantic Dark Theme Tokens */
-  --color-dark-surface: #0B141B;
-  --color-dark-surface-subtle: #111F29;
-  --color-dark-surface-raised: #172733;
-  --color-dark-surface-variant: #182A35;
-  --color-dark-content: #F5F8FA;
-  --color-dark-content-muted: #C7D4DB;
-  --color-dark-on-surface: #F5F8FA;
-  --color-dark-on-surface-variant: #C7D4DB;
-  --color-dark-border: #314550;
-  --color-dark-border-strong: #4C6571;
-  --color-dark-focus: #4FD1C5;
-  --color-dark-focus-contrast: #082F2E;
+  /* Semantic Dark Theme Tokens — Carbon / Graphite (Zero Blue Tint) */
+  --color-dark-surface: #121214;
+  --color-dark-surface-subtle: #18181B;
+  --color-dark-surface-raised: #1E1E22;
+  --color-dark-surface-variant: #27272C;
+  --color-dark-content: #F4F3F1;
+  --color-dark-content-muted: #B4B1BC;
+  --color-dark-on-surface: #F4F3F1;
+  --color-dark-on-surface-variant: #B4B1BC;
+  --color-dark-border: #2E2E34;
+  --color-dark-border-strong: #45454F;
+  --color-dark-focus: #C9AEE0;
+  --color-dark-focus-contrast: #121214;
 
-  /* Semantic Elevation Tokens */
-  --shadow-elevation-1: 0px 1px 3px 1px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.30);
-  --shadow-elevation-2: 0px 2px 6px 2px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.30);
-  --shadow-elevation-3: 0px 4px 8px 3px rgba(0, 0, 0, 0.15), 0px 1px 3px 0px rgba(0, 0, 0, 0.30);
-  --shadow-dark-elevation-1: 0px 1px 3px 1px rgba(0, 0, 0, 0.35), 0px 1px 2px 0px rgba(0, 0, 0, 0.45);
-  --shadow-dark-elevation-2: 0px 2px 6px 2px rgba(0, 0, 0, 0.35), 0px 1px 2px 0px rgba(0, 0, 0, 0.45);
-  --shadow-dark-elevation-3: 0px 4px 8px 3px rgba(0, 0, 0, 0.35), 0px 1px 3px 0px rgba(0, 0, 0, 0.45);
+  /* Semantic Elevation Tokens — Crisp Hairline-First Studio Shadows */
+  --shadow-elevation-1: 0px 1px 2px rgba(24, 23, 26, 0.06);
+  --shadow-elevation-2: 0px 4px 12px rgba(24, 23, 26, 0.08), 0px 1px 2px rgba(24, 23, 26, 0.04);
+  --shadow-elevation-3: 0px 10px 24px rgba(24, 23, 26, 0.12), 0px 2px 6px rgba(24, 23, 26, 0.06);
+  --shadow-dark-elevation-1: 0px 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-dark-elevation-2: 0px 4px 14px rgba(0, 0, 0, 0.45), 0px 1px 3px rgba(0, 0, 0, 0.30);
+  --shadow-dark-elevation-3: 0px 12px 28px rgba(0, 0, 0, 0.55), 0px 2px 8px rgba(0, 0, 0, 0.40);
 
   /* Fonts */
   --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
   --font-heading: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, Monaco, Consolas, monospace;
 }
 
-/* Material Design 3 Utilities */
+/* Workbench / Estudio Utilities */
 @layer utilities {
-  /* Legible brand colors on both backgrounds. Utilities need the same cascade layer. */
-  :root.dark .text-primary { color: #4FD1C5; }
-  :root:not(.dark) .text-secondary { color: #B95B00; }
+  /* Legible brand & surgical accent colors on both light and dark surfaces. */
+  :root.dark .text-primary { color: #C9AEE0; }
+  :root:not(.dark) .text-secondary { color: #9A5B00; }
+  :root.dark .text-secondary { color: #F5BE62; }
+
   .elevation-1 {
     box-shadow: var(--shadow-elevation-1);
   }
@@ -76,7 +79,21 @@
   }
 
   .material-card {
-    @apply rounded-xl bg-surface-raised dark:bg-dark-surface-raised border border-border dark:border-dark-border transition-all duration-300;
+    @apply rounded-xl bg-surface-raised dark:bg-dark-surface-raised border border-border dark:border-dark-border transition-colors duration-200;
+  }
+
+  /* Subtle 1px drafting grid for studio hero/header bands */
+  .workbench-grid {
+    background-image:
+      linear-gradient(to right, rgba(24, 23, 26, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(24, 23, 26, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  :root.dark .workbench-grid {
+    background-image:
+      linear-gradient(to right, rgba(244, 243, 241, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244, 243, 241, 0.035) 1px, transparent 1px);
   }
 
   .cv-auto {
@@ -89,7 +106,7 @@
   font-family: 'Material Icons';
   font-weight: normal;
   font-style: normal;
-  font-size: 24px;  /* Preferred icon size */
+  font-size: 24px;
   display: inline-block;
   line-height: 1;
   text-transform: none;
@@ -97,13 +114,9 @@
   word-wrap: normal;
   white-space: nowrap;
   direction: ltr;
-  /* Support for all WebKit browsers. */
   -webkit-font-smoothing: antialiased;
-  /* Support for Safari and Chrome. */
   text-rendering: optimizeLegibility;
-  /* Support for Firefox. */
   -moz-osx-font-smoothing: grayscale;
-  /* Support for IE. */
   font-feature-settings: 'liga';
 }
 
@@ -117,20 +130,18 @@
     color-scheme: dark;
   }
 
-
   html {
     @apply scroll-smooth;
   }
 
   body {
-    @apply bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface antialiased transition-colors duration-300;
+    @apply bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface antialiased transition-colors duration-200;
   }
 
   /* Typography */
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-medium tracking-tight;
-    /* Default weight for headings is Medium (500) */
-    font-variation-settings: 'wght' 500;
+    @apply font-heading font-semibold tracking-tight;
+    font-variation-settings: 'wght' 600;
   }
 }
 
@@ -149,40 +160,31 @@
    Variable Font Weight Overrides
    Ensures Tailwind weight utilities work with font-variation-settings.
 */
-
-/* Semibold (600) */
 .font-semibold {
   font-variation-settings: 'wght' 600 !important;
 }
 
-/* Bold (700) */
 .font-bold {
   font-variation-settings: 'wght' 700 !important;
 }
 
-/* Extra Bold (800) */
 .font-extrabold {
   font-variation-settings: 'wght' 800 !important;
 }
 
-/* Prose Customization */
+/* Prose Customization — Editorial Technical Reading */
 @layer components {
   .prose {
-    /* Base Color & Typography */
     @apply text-on-surface-variant dark:text-dark-on-surface leading-relaxed;
-
-    /* Global Heading Styles */
-    @apply prose-headings:font-heading prose-headings:text-primary dark:prose-headings:text-dark-on-surface prose-headings:font-bold prose-headings:tracking-tight;
+    @apply prose-headings:font-heading prose-headings:text-on-surface dark:prose-headings:text-dark-on-surface prose-headings:font-bold prose-headings:tracking-tight;
   }
 
-  /* Ensure prose headings also support variable weight animation */
   .prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
-      font-variation-settings: 'wght' 700; /* Start bold as per prose-headings:font-bold */
+    font-variation-settings: 'wght' 700;
   }
 
-  /* Force dark mode color for headings and bold text to ensure high contrast */
   :is(.dark .prose) :is(h1, h2, h3, h4, h5, h6, strong) {
-      color: var(--color-dark-on-surface) !important;
+    color: var(--color-dark-on-surface) !important;
   }
 
   /* Specific Heading Sizes & Spacing */
@@ -190,32 +192,34 @@
     @apply text-4xl mb-8 mt-12;
   }
   .prose h2 {
-    @apply text-3xl mb-6 mt-10;
+    @apply text-2xl md:text-3xl mb-5 mt-12 pb-2 border-b border-border dark:border-dark-border;
   }
   .prose h3 {
-    @apply text-2xl mb-4 mt-8;
+    @apply text-xl md:text-2xl mb-4 mt-8;
   }
   .prose h4 {
-    @apply text-xl mb-4 mt-6;
+    @apply text-lg md:text-xl mb-3 mt-6;
   }
 
   /* Paragraphs */
   .prose p {
-    @apply my-6 text-lg leading-8 dark:text-dark-on-surface;
+    @apply my-6 text-[1.0625rem] md:text-lg leading-8 text-on-surface/90 dark:text-dark-on-surface/90;
   }
 
   /* Links */
   .prose a {
-    @apply text-primary font-semibold no-underline transition-colors;
+    @apply text-primary font-semibold underline decoration-primary/40 underline-offset-4 transition-colors;
   }
   .prose a:hover {
-    @apply text-secondary underline;
+    @apply text-primary-strong decoration-secondary;
   }
   :is(.dark .prose) a {
-    color: var(--color-secondary) !important;
+    color: #C9AEE0 !important;
+    text-decoration-color: rgba(201, 174, 224, 0.45);
   }
   :is(.dark .prose) a:hover {
-    color: var(--color-primary) !important;
+    color: #F5BE62 !important;
+    text-decoration-color: #F5BE62;
   }
 
   /* Strong */
@@ -225,7 +229,7 @@
 
   /* Code (Inline) */
   .prose code {
-    @apply text-secondary! dark:text-teal-200! bg-surface-variant dark:bg-gray-800 px-1.5 py-0.5 rounded font-mono text-sm;
+    @apply text-primary! dark:text-[#F5BE62]! bg-surface-variant dark:bg-dark-surface-variant border border-border dark:border-dark-border px-1.5 py-0.5 rounded font-mono text-[0.875em];
   }
   .prose code::before, .prose code::after {
     content: none;
@@ -233,19 +237,23 @@
 
   /* Pre (Code Blocks) */
   .prose pre {
-    @apply bg-[#1e1e1e] dark:bg-[#1a1a1a] text-gray-100 rounded-2xl shadow-xl border border-gray-700 dark:border-gray-600 p-6 my-8 overflow-x-auto;
-    position: relative; /* For copy button */
+    @apply bg-[#161619] dark:bg-[#0E0E10] text-[#F4F3F1] rounded-xl border border-border-strong dark:border-dark-border p-5 my-8 overflow-x-auto shadow-sm;
+    position: relative;
+  }
+
+  .prose pre code {
+    @apply bg-transparent! border-0! p-0! text-inherit! text-sm;
   }
 
   /* Blockquotes */
   .prose blockquote {
-    @apply border-l-4 border-primary bg-surface-variant/30 dark:bg-dark-surface-variant/30 py-4 pl-6 pr-4 my-8 rounded-r-xl not-italic font-serif text-lg text-on-surface dark:text-gray-100;
+    @apply border-l-2 border-secondary bg-surface-subtle dark:bg-dark-surface-subtle py-4 pl-6 pr-5 my-8 rounded-r-lg not-italic font-serif text-lg text-on-surface dark:text-dark-on-surface;
   }
 
   /* Images, Videos & Iframes */
   .prose :where(img, video, iframe) {
-    @apply rounded-2xl shadow-lg block;
-    margin-block: 2.5rem;
+    @apply rounded-xl border border-border dark:border-dark-border block;
+    margin-block: 2.25rem;
     margin-inline: auto;
     max-inline-size: 100%;
   }
@@ -266,10 +274,10 @@
     @apply my-6;
   }
   .prose li {
-    @apply my-2 dark:text-dark-on-surface;
+    @apply my-2 text-on-surface/90 dark:text-dark-on-surface/90;
   }
   .prose li::marker {
-    @apply text-primary;
+    @apply text-secondary;
   }
 
   /* Tables */
@@ -277,36 +285,36 @@
     @apply w-full text-sm my-8 border-collapse;
   }
   .prose thead {
-    @apply bg-surface-variant;
+    @apply bg-surface-subtle;
   }
   .prose th {
-    @apply px-4 py-3 text-left font-semibold text-on-surface-variant border-b border-gray-200;
+    @apply px-4 py-3 text-left font-mono text-xs uppercase tracking-wider font-semibold text-on-surface border-b border-border-strong;
   }
   .prose td {
-    @apply px-4 py-3 border-b border-gray-100;
+    @apply px-4 py-3 border-b border-border;
   }
   .prose tbody tr {
-    @apply hover:bg-gray-50 transition-colors;
+    @apply hover:bg-surface-subtle/60 transition-colors;
   }
 
   /* Dark mode table overrides */
   .dark .prose thead {
-    @apply bg-gray-800/60;
+    @apply bg-dark-surface-subtle;
   }
   .dark .prose th {
-    color: #00bfa5 !important; /* Brand high-contrast Teal green */
-    @apply border-b-2 border-primary/50;
+    color: #C9AEE0 !important;
+    @apply border-b border-dark-border-strong;
   }
   .dark .prose td {
-    @apply border-b border-gray-700/60;
+    @apply border-b border-dark-border;
   }
   .dark .prose tbody tr {
-    @apply hover:bg-gray-800/40;
+    @apply hover:bg-dark-surface-subtle/70;
   }
 
   /* HR */
   .prose hr {
-    @apply border-gray-200 dark:border-gray-800 my-12;
+    @apply border-border dark:border-dark-border my-12;
   }
 
   /* Editorial article layout */
@@ -378,43 +386,36 @@
     top: 0.75rem;
     right: 0.75rem;
     padding: 0.35rem;
-    background-color: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 0.5rem;
-    color: #e5e7eb;
+    background-color: rgba(244, 243, 241, 0.08);
+    border: 1px solid rgba(244, 243, 241, 0.18);
+    border-radius: 0.375rem;
+    color: #e5e4e2;
     cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: background-color 0.2s ease, opacity 0.2s ease, color 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
-    opacity: 0; /* Hidden by default */
+    opacity: 0;
   }
 
-  /* Show copy button on hover */
   .prose pre:hover .copy-code-btn,
   .copy-code-btn:focus-visible {
     opacity: 1;
   }
 
   .copy-code-btn:hover {
-    background-color: rgba(255, 255, 255, 0.2);
-    color: white;
-    transform: scale(1.05);
-  }
-
-  .copy-code-btn:active {
-    transform: scale(0.95);
+    background-color: rgba(244, 243, 241, 0.16);
+    color: #ffffff;
   }
 
   .copy-code-btn .material-icons {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
   }
-
 }
 
 /* Animations */
 @keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -429,15 +430,14 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .fade-in {
-    animation: fade-in-up 0.5s ease-out forwards;
+    animation: fade-in-up 0.45s ease-out forwards;
   }
 
-  /* Scroll-Driven Animations */
   @supports (animation-timeline: view()) {
     .fade-in-section {
       animation: fade-in-up linear both;
       animation-timeline: view();
-      animation-range: entry 10% cover 30%;
+      animation-range: entry 8% cover 24%;
     }
   }
 
@@ -449,15 +449,15 @@
   }
 
   .home-hero-title {
-    animation: fade-in-up 0.7s ease-out both;
+    animation: fade-in-up 0.55s ease-out both;
   }
 
   .home-hero-manifesto {
-    animation: fade-in-up 0.7s ease-out 0.15s both;
+    animation: fade-in-up 0.55s ease-out 0.1s both;
   }
 
   .home-hero-scroll {
-    animation: fade-in-up 0.7s ease-out 0.3s both;
+    animation: fade-in-up 0.55s ease-out 0.2s both;
   }
 }
 

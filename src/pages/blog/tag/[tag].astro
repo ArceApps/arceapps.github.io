@@ -65,29 +65,31 @@ const { posts, tagName } = Astro.props;
 ---
 
 <Layout title={t('blog.tag_page_title').replace('{tag}', tagName)}>
-  <section class="border-b border-border bg-surface px-4 py-14 dark:border-dark-border dark:bg-dark-surface md:py-20">
-    <div class="container mx-auto">
-      <a href="/blog" class="mb-8 inline-flex items-center rounded text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/50 motion-reduce:transition-none">
-        <span class="material-icons mr-2" aria-hidden="true">arrow_back</span>
+  <section class="workbench-grid border-b border-border bg-surface px-4 py-14 dark:border-dark-border dark:bg-dark-surface md:py-20">
+    <div class="container mx-auto max-w-5xl">
+      <a href="/blog" class="mb-6 inline-flex items-center rounded font-mono text-xs uppercase tracking-wider text-on-surface-variant transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/50 motion-reduce:transition-none dark:text-dark-on-surface-variant">
+        <span class="material-icons mr-1.5 text-base" aria-hidden="true">arrow_back</span>
         {t('common.back')}
       </a>
       <PageIntro
+        eyebrow="/blog/tag"
         title={t('blog.tag_title').replace('{tag}', tagName)}
         description={(posts.length === 1 ? t('blog.tag_count_one') : t('blog.tag_count_many')).replace('{count}', String(posts.length))}
+        align="left"
       />
     </div>
   </section>
 
   <section class="py-14 md:py-20">
-    <div class="container mx-auto px-4">
+    <div class="container mx-auto max-w-5xl px-4">
       {posts.length > 0 ? (
-        <div class="mx-auto grid max-w-5xl grid-cols-1 gap-5">
+        <div class="grid grid-cols-1 gap-5">
           {posts.map((post: CollectionEntry<'blog'>) => (
             <BlogCard post={post} list={true} />
           ))}
         </div>
       ) : (
-        <div class="rounded-2xl border border-border bg-surface-raised px-6 py-14 text-center dark:border-dark-border dark:bg-dark-surface-raised">
+        <div class="rounded-xl border border-border bg-surface-raised px-6 py-14 text-center dark:border-dark-border dark:bg-dark-surface-raised">
           <p class="text-lg text-on-surface-variant dark:text-dark-on-surface-variant">{t('blog.tag_empty')}</p>
         </div>
       )}

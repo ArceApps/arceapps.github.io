@@ -1,9 +1,12 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import HomeSectionHeader from "./HomeSectionHeader.astro";
+import ProjectCard from "../ProjectCard.astro";
 import { useTranslations } from "../../i18n/utils";
 
 interface Props {
   lang: 'en' | 'es';
+  linkPrefix?: string;
   featuredWork?: {
     title: string;
     description: string;
@@ -13,26 +16,34 @@ interface Props {
     realIconUrl?: string;
     tags?: string[];
     screenshots?: string[];
+    googlePlayUrl?: string;
+    repoUrl?: string;
   };
+  projects?: CollectionEntry<'projects'>[];
 }
 
-const { lang, featuredWork } = Astro.props;
+const { lang, linkPrefix = '', featuredWork, projects = [] } = Astro.props;
 const t = useTranslations(lang);
+const es = lang === 'es';
 ---
 
-<section class="py-16 cv-auto fade-in-section md:py-24" style="contain-intrinsic-size: 600px;">
-  <div class="container mx-auto max-w-7xl px-4 md:px-6">
+<section class="bg-surface py-16 cv-auto fade-in-section dark:bg-dark-surface md:py-22" style="contain-intrinsic-size: 760px;">
+  <div class="mx-auto max-w-7xl px-4 md:px-6">
     <HomeSectionHeader
       number="01"
       title={t('home.work.title')}
       id="section-work"
+      href={`${linkPrefix}/projects`}
+      linkText={t('home.view_all_projects')}
+      pathLabel={es ? '~/proyectos + apps' : '~/projects + apps'}
     />
 
     {featuredWork ? (
-      <article class="grid grid-cols-1 items-center gap-8 overflow-hidden rounded-3xl border border-border bg-surface-raised p-6 shadow-sm dark:border-dark-border dark:bg-dark-surface-raised md:grid-cols-[1.2fr_1fr] md:gap-12 md:p-10">
+      <article class="grid grid-cols-1 items-center gap-8 overflow-hidden rounded-2xl border border-border bg-surface-raised p-5 elevation-1 dark:border-dark-border dark:bg-dark-surface-raised md:grid-cols-[1.15fr_1fr] md:gap-10 md:p-8">
         <a
           href={featuredWork.href}
-          class="group relative block overflow-hidden rounded-2xl border border-border bg-surface-variant/30 transition-transform duration-300 hover:scale-[1.01] motion-reduce:transition-none dark:border-dark-border dark:bg-dark-surface-variant/30"
+          data-astro-prefetch
+          class="group relative block overflow-hidden rounded-xl border border-border bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-dark-border dark:bg-dark-surface-subtle"
         >
           <div class="relative aspect-[16/10] w-full">
             {featuredWork.heroImage ? (
@@ -44,8 +55,8 @@ const t = useTranslations(lang);
                 class="absolute inset-0 h-full w-full object-cover object-center"
               />
             ) : (
-              <div class="absolute inset-0 flex items-center justify-center">
-                <span class="material-icons text-6xl text-primary opacity-60">phone_android</span>
+              <div class="workbench-grid absolute inset-0 flex items-center justify-center">
+                <span class="material-icons text-6xl text-primary/60" aria-hidden="true">phone_android</span>
               </div>
             )}
 
@@ -53,27 +64,40 @@ const t = useTranslations(lang);
               <img
                 src={featuredWork.realIconUrl}
                 alt={`${featuredWork.title} icon`}
-                class="absolute bottom-3 left-3 h-12 w-12 rounded-xl border-2 border-surface object-cover shadow-lg dark:border-dark-surface"
+                class="absolute bottom-3 left-3 z-10 h-12 w-12 rounded-xl border border-border-strong bg-surface-raised object-cover shadow-md dark:border-dark-border-strong"
               />
             )}
           </div>
+
           {featuredWork.screenshots && featuredWork.screenshots.length > 0 && (
-            <div class="absolute inset-x-0 bottom-0 flex h-1/2 items-end justify-center gap-2 bg-gradient-to-t from-black/45 to-transparent px-6" aria-hidden="true">
+            <div class="absolute inset-x-0 bottom-0 flex h-[54%] items-end justify-center gap-2 bg-gradient-to-t from-black/55 to-transparent px-5" aria-hidden="true">
               {featuredWork.screenshots.slice(0, 3).map((shot, index) => (
-                <img src={shot} alt="" loading="lazy" class:list={["max-h-full w-[27%] rounded-t-lg border border-white/20 object-contain shadow-xl", index === 1 && "w-[32%]"]}/>
+                <img
+                  src={shot}
+                  alt=""
+                  loading="lazy"
+                  class:list={[
+                    "max-h-full w-[26%] rounded-t-lg border border-white/25 object-contain shadow-lg",
+                    index === 1 && "w-[31%]"
+                  ]}
+                />
               ))}
             </div>
           )}
         </a>
 
-        <div>
-          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-on-surface-variant/70 dark:text-dark-on-surface-variant/70">
-            <span class="material-icons text-xs" aria-hidden="true">star</span>
-            {featuredWork.kind === 'app' ? t('apps.title') : t('projects.title')}
-          </span>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="h-2 w-2 rounded-full bg-secondary" aria-hidden="true"></span>
+            <span>{es ? 'App destacada' : 'Flagship app'}</span>
+            <span class="text-border-strong dark:text-dark-border-strong" aria-hidden="true">·</span>
+            <span class="text-primary">{featuredWork.kind === 'app' ? 'Android' : t('projects.title')}</span>
+          </div>
 
-          <h3 class="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-on-surface transition-colors group-hover:text-primary dark:text-dark-on-surface dark:group-hover:text-teal-400 md:text-3xl">
-            {featuredWork.title}
+          <h3 class="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-on-surface dark:text-dark-on-surface md:text-3xl">
+            <a href={featuredWork.href} data-astro-prefetch class="rounded transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              {featuredWork.title}
+            </a>
           </h3>
 
           <p class="mt-3 text-base leading-relaxed text-on-surface-variant dark:text-dark-on-surface-variant">
@@ -81,28 +105,75 @@ const t = useTranslations(lang);
           </p>
 
           {featuredWork.tags && featuredWork.tags.length > 0 && (
-            <div class="mt-4 flex flex-wrap gap-1.5">
-              {featuredWork.tags.slice(0, 4).map((tag) => (
-                <span class="rounded-md bg-surface-variant/60 px-2.5 py-0.5 text-xs font-medium text-on-surface-variant dark:bg-dark-surface-variant/60 dark:text-dark-on-surface-variant">
-                  #{tag}
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              {featuredWork.tags.slice(0, 5).map((tag) => (
+                <span class="rounded border border-border bg-surface-subtle px-2.5 py-0.5 font-mono text-xs font-medium text-on-surface-variant dark:border-dark-border dark:bg-dark-surface-subtle dark:text-dark-on-surface-variant">
+                  {tag}
                 </span>
               ))}
             </div>
           )}
 
-          <a
-            href={featuredWork.href}
-            class="mt-6 inline-flex items-center text-sm font-bold text-primary transition-colors hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary dark:text-teal-400"
-          >
-            {t('home.work.cta')}
-            <span class="material-icons ml-1 text-base" aria-hidden="true">arrow_forward</span>
-          </a>
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href={featuredWork.href}
+              data-astro-prefetch
+              class="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              {t('home.work.cta')}
+              <span class="material-icons text-base" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            {featuredWork.googlePlayUrl && (
+              <a
+                href={featuredWork.googlePlayUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-4 py-2 font-mono text-xs font-semibold text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-dark-border-strong dark:bg-dark-surface dark:text-dark-on-surface dark:hover:border-dark-focus dark:hover:text-primary"
+              >
+                <span class="material-icons text-base" aria-hidden="true">shop</span>
+                Google Play
+              </a>
+            )}
+
+            {featuredWork.repoUrl && (
+              <a
+                href={featuredWork.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 py-2 font-mono text-xs font-semibold text-on-surface-variant transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-dark-border dark:bg-dark-surface dark:text-dark-on-surface-variant dark:hover:border-dark-focus dark:hover:text-primary"
+              >
+                <span class="material-icons text-base" aria-hidden="true">code</span>
+                {t('apps.code')}
+              </a>
+            )}
+          </div>
         </div>
       </article>
     ) : (
       <p class="py-12 text-center text-on-surface-variant dark:text-dark-on-surface-variant">
         {t('apps.empty')}
       </p>
+    )}
+
+    {projects.length > 0 && (
+      <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project) => (
+          <ProjectCard
+            title={project.data.title}
+            description={project.data.description}
+            heroImage={project.data.heroImage}
+            tags={project.data.tags}
+            technologies={project.data.technologies}
+            pubDate={project.data.pubDate}
+            datePrecision={project.data.datePrecision}
+            slug={project.slug.split('/').pop() ?? ''}
+            kind="project"
+            status={project.data.status}
+            repositoryUrl={project.data.repositoryUrl}
+          />
+        ))}
+      </div>
     )}
   </div>
 </section>

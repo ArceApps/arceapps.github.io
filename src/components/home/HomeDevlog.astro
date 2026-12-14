@@ -2,58 +2,124 @@
 import HomeSectionHeader from "./HomeSectionHeader.astro";
 import { useTranslations } from "../../i18n/utils";
 
-interface Props {
-  lang: 'en' | 'es';
-  latestDevlog?: {
-    data: {
-      title: string;
-      description: string;
-      pubDate: Date;
-      heroImage?: string;
-      tags?: string[];
-    };
-    slug: string;
+interface DevlogItem {
+  data: {
+    title: string;
+    description: string;
+    pubDate: Date;
+    heroImage?: string;
+    tags?: string[];
   };
+  slug: string;
 }
 
-const { lang, latestDevlog } = Astro.props;
+interface Props {
+  lang: 'en' | 'es';
+  latestDevlog?: DevlogItem;
+  recentDevlogs?: DevlogItem[];
+}
+
+const { lang, latestDevlog, recentDevlogs = [] } = Astro.props;
 const t = useTranslations(lang);
-const linkPrefix = lang === 'es' ? '/es' : '';
-const devlogSlug = latestDevlog?.slug.split('/').pop() || '';
-const href = `${linkPrefix}/devlog/${devlogSlug}`;
+const es = lang === 'es';
+const linkPrefix = es ? '/es' : '';
+const lead = latestDevlog || recentDevlogs[0];
+const secondaryLogs = recentDevlogs.filter((entry) => entry.slug !== lead?.slug).slice(0, 2);
+const leadSlug = lead?.slug.split('/').pop() || '';
+const leadHref = `${linkPrefix}/devlog/${leadSlug}`;
+const locale = es ? 'es-ES' : 'en-US';
 ---
 
-<section class="border-t border-border/60 bg-surface-subtle py-16 cv-auto fade-in-section dark:border-dark-border/60 dark:bg-dark-surface-subtle md:py-24" style="contain-intrinsic-size: 620px;">
-  <div class="container mx-auto max-w-7xl px-4 md:px-6">
-    <HomeSectionHeader number="03" title={t('home.building_public')} id="section-devlog"
-      href={`${linkPrefix}/devlog`} linkText={t('home.devlog.all')} />
+<section class="border-t border-border bg-surface py-16 cv-auto fade-in-section dark:border-dark-border dark:bg-dark-surface md:py-20" style="contain-intrinsic-size: 520px;">
+  <div class="mx-auto max-w-7xl px-4 md:px-6">
+    <HomeSectionHeader
+      number="03"
+      title={t('home.building_public')}
+      id="section-devlog"
+      href={`${linkPrefix}/devlog`}
+      linkText={t('home.devlog.all')}
+      pathLabel={es ? '~/bitácora · pulso reciente' : '~/devlog · recent pulse'}
+    />
 
-    {latestDevlog ? (
-      <article class="grid items-stretch gap-0 overflow-hidden rounded-3xl border border-border bg-surface-raised shadow-sm dark:border-dark-border dark:bg-dark-surface-raised md:grid-cols-2">
-        <a href={href} class="group relative block min-h-60 overflow-hidden bg-surface-variant focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 dark:bg-dark-surface-variant sm:min-h-72" aria-label={latestDevlog.data.title}>
-          <img src={latestDevlog.data.heroImage || '/images/devlog-default.svg'} alt={latestDevlog.data.title}
-            width="800" height="450" loading="lazy" decoding="async"
-            class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none" />
-        </a>
-        <div class="flex flex-col justify-center p-7 md:p-10">
-          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary dark:text-teal-300">
-            <span class="h-2 w-2 rounded-full bg-secondary" aria-hidden="true"></span>
-            {latestDevlog.data.pubDate.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-          </span>
-          <h3 class="mt-5 text-2xl font-extrabold leading-tight text-on-surface dark:text-dark-on-surface md:text-3xl">
-            <a href={href} class="rounded hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">{latestDevlog.data.title}</a>
-          </h3>
-          <p class="mt-4 leading-relaxed text-on-surface-variant dark:text-dark-on-surface-variant">{latestDevlog.data.description}</p>
-          <a href={href} class="mt-7 inline-flex min-h-11 items-center gap-2 self-start font-bold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:text-teal-300">
-            {t('home.read_entry')} <span class="material-icons text-base" aria-hidden="true">arrow_forward</span>
+    {lead ? (
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+        <!-- Lead Devlog Entry -->
+        <article class="grid overflow-hidden rounded-xl border border-border bg-surface-raised elevation-1 dark:border-dark-border dark:bg-dark-surface-raised sm:grid-cols-[0.9fr_1.1fr]">
+          <a
+            href={leadHref}
+            data-astro-prefetch
+            class="relative block min-h-48 overflow-hidden border-b border-border bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-dark-border dark:bg-dark-surface-subtle sm:min-h-full sm:border-b-0 sm:border-r"
+            aria-label={lead.data.title}
+          >
+            <img
+              src={lead.data.heroImage || '/images/devlog-default.svg'}
+              alt={lead.data.title}
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
           </a>
+          <div class="flex flex-col justify-center p-6">
+            <span class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="h-1.5 w-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+              <time datetime={lead.data.pubDate.toISOString()}>
+                {lead.data.pubDate.toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric' })}
+              </time>
+            </span>
+            <h3 class="mt-3 text-xl font-extrabold leading-snug text-on-surface dark:text-dark-on-surface">
+              <a href={leadHref} data-astro-prefetch class="rounded transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                {lead.data.title}
+              </a>
+            </h3>
+            <p class="mt-2.5 line-clamp-3 text-sm leading-relaxed text-on-surface-variant dark:text-dark-on-surface-variant">
+              {lead.data.description}
+            </p>
+            <a
+              href={leadHref}
+              data-astro-prefetch
+              class="mt-5 inline-flex items-center gap-1 self-start rounded font-mono text-xs font-bold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              {t('home.read_entry')}
+              <span class="material-icons text-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Compact Recent Pulse List -->
+        <div class="flex flex-col divide-y divide-border rounded-xl border border-border bg-surface-raised elevation-1 dark:divide-dark-border dark:border-dark-border dark:bg-dark-surface-raised">
+          {secondaryLogs.map((entry) => {
+            const entrySlug = entry.slug.split('/').pop() || '';
+            const entryHref = `${linkPrefix}/devlog/${entrySlug}`;
+            return (
+              <a
+                href={entryHref}
+                data-astro-prefetch
+                class="group flex flex-1 flex-col justify-center p-5 transition-colors hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:hover:bg-dark-surface-subtle"
+              >
+                <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-on-surface-variant dark:text-dark-on-surface-variant">
+                  <time datetime={entry.data.pubDate.toISOString()}>
+                    {entry.data.pubDate.toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric' })}
+                  </time>
+                  <span class="text-primary opacity-80 group-hover:opacity-100" aria-hidden="true">→</span>
+                </div>
+                <h3 class="mt-1.5 line-clamp-2 text-base font-bold leading-snug text-on-surface transition-colors group-hover:text-primary dark:text-dark-on-surface">
+                  {entry.data.title}
+                </h3>
+                <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-on-surface-variant dark:text-dark-on-surface-variant">
+                  {entry.data.description}
+                </p>
+              </a>
+            );
+          })}
         </div>
-      </article>
+      </div>
     ) : (
-      <div class="max-w-3xl rounded-2xl border border-border bg-surface-raised p-8 dark:border-dark-border dark:bg-dark-surface-raised">
+      <div class="max-w-3xl rounded-xl border border-border bg-surface-raised p-8 dark:border-dark-border dark:bg-dark-surface-raised">
         <p class="text-lg font-bold text-on-surface dark:text-dark-on-surface">{t('home.explore_code')}</p>
         <p class="mt-3 text-on-surface-variant dark:text-dark-on-surface-variant">{t('home.explore_code_desc')}</p>
-        <a href={`${linkPrefix}/projects`} class="mt-5 inline-flex min-h-11 items-center font-semibold text-primary hover:underline">{t('home.view_all_projects')}</a>
+        <a href={`${linkPrefix}/projects`} class="mt-5 inline-flex min-h-11 items-center font-mono text-xs font-semibold text-primary hover:underline">{t('home.view_all_projects')}</a>
       </div>
     )}
   </div>

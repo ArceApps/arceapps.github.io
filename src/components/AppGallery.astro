@@ -8,22 +8,22 @@ const { screenshots, lang, label } = Astro.props;
 const es = lang === 'es';
 ---
 
-<div class="app-gallery grid grid-cols-2 gap-4 rounded-2xl border border-border bg-surface-raised p-4 dark:border-dark-border dark:bg-dark-surface-raised sm:grid-cols-3 lg:grid-cols-4" aria-label={label}>
+<div class="app-gallery grid grid-cols-2 gap-4 rounded-xl border border-border bg-surface-raised p-4 dark:border-dark-border dark:bg-dark-surface-raised sm:grid-cols-3 lg:grid-cols-4" aria-label={label}>
   {screenshots.map((screenshot, index) => (
-    <button type="button" class="app-gallery-thumb group aspect-[3/4] overflow-hidden rounded-xl border border-border bg-surface p-1 transition hover:border-primary hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 dark:border-dark-border dark:bg-dark-surface" data-gallery-index={index} aria-label={`${es ? 'Ampliar captura' : 'Enlarge screenshot'} ${index + 1}`}>
-      <img src={screenshot} alt={`${es ? 'Captura de pantalla' : 'Screenshot'} ${index + 1}`} class="h-full w-full rounded-lg object-contain transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none" loading="lazy" decoding="async" />
+    <button type="button" class="app-gallery-thumb group aspect-[3/4] overflow-hidden rounded-lg border border-border bg-surface-subtle p-1.5 transition hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-dark-border dark:bg-dark-surface-subtle" data-gallery-index={index} aria-label={`${es ? 'Ampliar captura' : 'Enlarge screenshot'} ${index + 1}`}>
+      <img src={screenshot} alt={`${es ? 'Captura de pantalla' : 'Screenshot'} ${index + 1}`} class="h-full w-full rounded object-contain" loading="lazy" decoding="async" />
     </button>
   ))}
 </div>
-<dialog class="app-gallery-dialog m-auto w-[min(95vw,920px)] max-h-[94svh] rounded-2xl border border-border bg-surface p-4 text-on-surface shadow-2xl dark:border-dark-border dark:bg-dark-surface-raised dark:text-dark-on-surface md:p-6" aria-label={label}>
-  <div class="mb-4 flex items-center justify-between gap-4">
-    <span class="app-gallery-counter text-sm font-semibold text-on-surface-variant dark:text-dark-on-surface-variant" aria-live="polite"></span>
-    <button type="button" class="app-gallery-close flex h-11 w-11 items-center justify-center rounded-full border border-border hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-dark-border" aria-label={es ? 'Cerrar galería' : 'Close gallery'}><span class="material-icons" aria-hidden="true">close</span></button>
+<dialog class="app-gallery-dialog m-auto w-[min(95vw,920px)] max-h-[94svh] rounded-xl border border-border-strong bg-surface-raised p-4 text-on-surface elevation-3 dark:border-dark-border-strong dark:bg-dark-surface-raised dark:text-dark-on-surface md:p-6" aria-label={label}>
+  <div class="mb-4 flex items-center justify-between gap-4 border-b border-border pb-3 dark:border-dark-border">
+    <span class="app-gallery-counter font-mono text-xs font-semibold text-on-surface-variant dark:text-dark-on-surface-variant" aria-live="polite"></span>
+    <button type="button" class="app-gallery-close flex h-9 w-9 items-center justify-center rounded-lg border border-border hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-dark-border" aria-label={es ? 'Cerrar galería' : 'Close gallery'}><span class="material-icons text-xl" aria-hidden="true">close</span></button>
   </div>
   <div class="flex items-center justify-between gap-2 sm:gap-4">
-    <button type="button" class="app-gallery-prev flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-dark-border" aria-label={es ? 'Captura anterior' : 'Previous screenshot'}><span class="material-icons" aria-hidden="true">chevron_left</span></button>
+    <button type="button" class="app-gallery-prev flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-dark-border" aria-label={es ? 'Captura anterior' : 'Previous screenshot'}><span class="material-icons" aria-hidden="true">chevron_left</span></button>
     <img class="app-gallery-image min-h-0 max-h-[70svh] min-w-0 flex-1 object-contain" alt="" />
-    <button type="button" class="app-gallery-next flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-dark-border" aria-label={es ? 'Siguiente captura' : 'Next screenshot'}><span class="material-icons" aria-hidden="true">chevron_right</span></button>
+    <button type="button" class="app-gallery-next flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-dark-border" aria-label={es ? 'Siguiente captura' : 'Next screenshot'}><span class="material-icons" aria-hidden="true">chevron_right</span></button>
   </div>
 </dialog>
 

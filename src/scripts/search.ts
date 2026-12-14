@@ -252,14 +252,14 @@ export function performSearch(query: string) {
       const a = document.createElement("a");
       a.href = safeUrl;
       a.className =
-        "block p-3 rounded-lg hover:bg-surface-variant dark:hover:bg-gray-800 transition-colors group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none";
+        "block p-3 rounded-lg hover:bg-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none";
 
       const mainDiv = document.createElement("div");
       mainDiv.className = "flex items-start gap-3";
 
       const iconDiv = document.createElement("div");
       iconDiv.className =
-        "w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-1";
+        "w-8 h-8 rounded-lg border border-border dark:border-dark-border bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5";
 
       const iconSpan = document.createElement("span");
       iconSpan.className = "material-icons text-sm";
@@ -271,20 +271,20 @@ export function performSearch(query: string) {
 
       const title = document.createElement("h4");
       title.className =
-        "font-bold text-on-surface dark:text-dark-on-surface group-hover:text-primary transition-colors";
+        "font-bold text-sm text-on-surface dark:text-dark-on-surface group-hover:text-primary transition-colors";
       title.textContent = item.title;
 
       const description = document.createElement("p");
       description.className =
-        "text-sm text-on-surface-variant dark:text-dark-on-surface-variant line-clamp-2";
+        "text-xs text-on-surface-variant dark:text-dark-on-surface-variant line-clamp-2 mt-0.5";
       description.textContent = item.description;
 
       const tagWrapper = document.createElement("div");
-      tagWrapper.className = "flex gap-2 mt-1";
+      tagWrapper.className = "flex gap-2 mt-1.5";
 
       const typeTag = document.createElement("span");
       typeTag.className =
-        "text-xs px-2 py-0.5 rounded-full bg-surface dark:bg-dark-surface border border-gray-200 dark:border-gray-700 text-gray-500";
+        "font-mono text-[11px] px-2 py-0.5 rounded bg-surface-subtle dark:bg-dark-surface-subtle border border-border dark:border-dark-border text-on-surface-variant dark:text-dark-on-surface-variant";
       typeTag.textContent = isSpanish() ? ({ Blog: 'Blog', App: 'App', Project: 'Proyecto', Devlog: 'Bitácora' } as const)[item.type] : item.type;
 
       tagWrapper.appendChild(typeTag);

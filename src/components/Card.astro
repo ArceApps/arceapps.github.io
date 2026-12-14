@@ -22,18 +22,19 @@ const {
 } = Astro.props;
 
 const variantClasses: Record<CardVariant, string> = {
-  article: "rounded-2xl",
-  app: "rounded-2xl",
-  feature: "rounded-3xl",
+  article: "rounded-xl",
+  app: "rounded-xl",
+  feature: "rounded-2xl",
 };
 
 const surfaceClasses = [
   "group relative h-full overflow-hidden",
   "bg-surface-raised dark:bg-dark-surface-raised",
   "border border-border dark:border-dark-border",
-  "shadow-sm hover:shadow-lg",
-  "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus/30",
-  "transition-shadow duration-200 motion-reduce:transition-none",
+  "hover:border-border-strong dark:hover:border-dark-border-strong",
+  "elevation-1 hover:elevation-2",
+  "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus/30 dark:focus-visible:ring-dark-focus/30",
+  "transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none",
   variantClasses[variant],
   customClass,
 ].filter(Boolean).join(" ");

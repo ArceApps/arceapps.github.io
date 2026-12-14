@@ -140,7 +140,7 @@ const socialImageURL = new URL(image, Astro.url);
 
     <!-- PWA -->
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#018786" />
+    <meta name="theme-color" content="#634975" />
 
     <!-- Performance Optimizations -->
     <link rel="preconnect" href="https://play-lh.googleusercontent.com" />
@@ -283,7 +283,7 @@ const socialImageURL = new URL(image, Astro.url);
 
     <a
       href="#main-content"
-      class="fixed top-4 left-4 z-[100] -translate-y-[150%] bg-primary text-white px-4 py-2 rounded-lg shadow-lg font-bold focus:translate-y-0 transition-transform duration-300 focus:outline-none focus:ring-4 focus:ring-white/50"
+      class="fixed top-4 left-4 z-[100] -translate-y-[160%] bg-primary text-white px-4 py-2 rounded-lg border border-primary-strong shadow-md font-mono text-sm font-semibold focus:translate-y-0 transition-transform duration-200 focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2"
     >
       {t('common.skip_to_content')}
     </a>
@@ -299,9 +299,9 @@ const socialImageURL = new URL(image, Astro.url);
       aria-label="Scroll to top"
       tabindex="-1"
       aria-hidden="true"
-      class="fixed bottom-8 right-8 z-50 bg-primary text-white w-12 h-12 rounded-full shadow-lg elevation-3 flex items-center justify-center translate-y-20 opacity-0 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-primary/50 hover:bg-primary-strong hover:scale-110 pointer-events-none"
+      class="fixed bottom-6 right-6 z-50 bg-surface-raised dark:bg-dark-surface-raised text-on-surface dark:text-dark-on-surface border border-border-strong dark:border-dark-border-strong w-11 h-11 rounded-lg elevation-2 flex items-center justify-center translate-y-20 opacity-0 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary hover:border-primary hover:text-primary pointer-events-none"
     >
-      <span class="material-icons" aria-hidden="true">arrow_upward</span>
+      <span class="material-icons text-xl" aria-hidden="true">arrow_upward</span>
     </button>
 
     <script src="../scripts/layout.ts"></script>

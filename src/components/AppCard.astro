@@ -5,7 +5,7 @@ interface Props {
   icon?: string;
   realIconUrl?: string;
   link: string;
-  color?: string; // Optional custom color class for icon background
+  color?: string;
   ctaText?: string;
   isExternal?: boolean;
   compact?: boolean;
@@ -18,7 +18,7 @@ const {
   realIconUrl,
   link,
   color = "bg-primary",
-  ctaText = "Descargar en Google Play",
+  ctaText = "Google Play",
   isExternal = true,
   compact = false,
 } = Astro.props;
@@ -34,10 +34,10 @@ import Card from "./Card.astro";
   variant="app"
   ariaLabel={title}
 >
-  <div class:list={["flex h-full p-6", compact ? "items-start gap-4 sm:gap-5" : "flex-col"]}>
+  <div class:list={["flex h-full p-5 sm:p-6", compact ? "items-start gap-4" : "flex-col"]}>
     <!-- Icon -->
     <div
-      class={`h-14 w-14 shrink-0 rounded-2xl ${!realIconUrl ? color : "bg-white"} flex items-center justify-center text-white shadow-sm overflow-hidden ${compact ? "" : "mb-6"}`}
+      class={`flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border dark:border-dark-border ${!realIconUrl ? `${color} text-white` : "bg-surface-subtle dark:bg-dark-surface-subtle"} ${compact ? "" : "mb-5"}`}
     >
       {
         realIconUrl ? (
@@ -48,35 +48,32 @@ import Card from "./Card.astro";
             decoding="async"
             width="56"
             height="56"
-            class="w-full h-full object-cover"
+            class="h-full w-full object-cover"
           />
         ) : (
-          <span class="material-icons text-3xl">{icon}</span>
+          <span class="material-icons text-2xl" aria-hidden="true">{icon}</span>
         )
       }
     </div>
 
     <!-- Content -->
     <div class:list={["min-w-0", compact && "flex flex-1 flex-col self-stretch"]}>
-    <h3
-      class:list={["font-bold text-on-surface dark:text-dark-on-surface group-hover:text-primary transition-colors motion-reduce:transition-none", compact ? "mb-2 text-lg" : "mb-3 text-xl"]}
-    >
-      {title}
-    </h3>
-    <p
-      class:list={["text-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed flex-grow", compact ? "line-clamp-2 text-sm" : "line-clamp-3"]}
-    >
-      {description}
-    </p>
-
-    <!-- Action -->
-    <div class:list={["flex items-center text-primary font-medium", compact ? "mt-4 text-sm" : "mt-6"]}>
-      <span>{ctaText}</span>
-      <span
-        class="material-icons ml-1 text-sm"
-        >arrow_forward</span
+      <h3
+        class:list={["font-bold tracking-tight text-on-surface transition-colors group-hover:text-primary motion-reduce:transition-none dark:text-dark-on-surface", compact ? "mb-1.5 text-lg" : "mb-2.5 text-xl"]}
       >
-    </div>
+        {title}
+      </h3>
+      <p
+        class:list={["flex-grow leading-relaxed text-on-surface-variant dark:text-dark-on-surface-variant", compact ? "line-clamp-2 text-sm" : "line-clamp-3 text-sm"]}
+      >
+        {description}
+      </p>
+
+      <!-- Action -->
+      <div class:list={["flex items-center font-mono text-xs font-bold text-primary", compact ? "mt-3.5" : "mt-5"]}>
+        <span>{ctaText}</span>
+        <span class="material-icons ml-1 text-sm" aria-hidden="true">arrow_forward</span>
+      </div>
     </div>
   </div>
 </Card>

@@ -3,26 +3,33 @@ import Layout from "../../layouts/Layout.astro";
 ---
 
 <Layout title="Política de Privacidad - ArceApps">
-  <div class="bg-surface-subtle py-16 dark:bg-dark-surface-subtle md:py-20">
-    <!-- Language Toggle -->
-    <div class="container mx-auto px-4 mb-8 flex justify-center">
-      <div class="inline-flex gap-2 rounded-2xl border border-border bg-surface-raised p-1.5 shadow-sm dark:border-dark-border dark:bg-dark-surface-raised">
-        <span class="px-4 py-2 rounded-lg bg-primary text-white font-medium shadow-sm cursor-default">
-          🇪🇸 Español
+  <section class="workbench-grid border-b border-border bg-surface py-14 dark:border-dark-border dark:bg-dark-surface md:py-20">
+    <div class="container mx-auto max-w-4xl px-4">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <span class="font-mono text-xs uppercase tracking-[0.14em] text-secondary">
+          /es/privacy-policy
         </span>
-        <a href="/privacy-policy" class="px-4 py-2 rounded-lg text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none">
-          🇺🇸 English
-        </a>
+        <div class="inline-flex gap-1 rounded-lg border border-border bg-surface-raised p-1 font-mono text-xs dark:border-dark-border dark:bg-dark-surface-raised">
+          <span class="cursor-default rounded bg-primary px-3 py-1.5 font-semibold text-white">
+            ES
+          </span>
+          <a href="/privacy-policy" class="rounded px-3 py-1.5 text-on-surface-variant transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:text-dark-on-surface-variant">
+            EN
+          </a>
+        </div>
       </div>
+      <h1 class="mb-3 text-3xl font-bold tracking-tight text-on-surface dark:text-dark-on-surface md:text-5xl">
+        Política de Privacidad
+      </h1>
+      <p class="font-mono text-xs uppercase tracking-wider text-on-surface-variant dark:text-dark-on-surface-variant">
+        Última actualización: 4 de diciembre de 2026
+      </p>
     </div>
+  </section>
 
-    <article class="container mx-auto px-4 max-w-4xl">
-      <div class="text-center mb-12">
-        <h1 class="text-4xl md:text-5xl font-bold mb-4 text-on-surface dark:text-dark-on-surface">Política de Privacidad</h1>
-        <p class="text-on-surface-variant dark:text-dark-on-surface-variant">Última actualización: 4 de diciembre de 2026</p>
-      </div>
-
-      <div class="prose prose-lg prose-slate dark:prose-invert mx-auto rounded-[2rem] border border-border bg-surface-raised p-6 shadow-xl shadow-primary/5 dark:border-dark-border dark:bg-dark-surface-raised md:p-10 prose-a:focus-visible:ring-2 prose-a:focus-visible:ring-primary prose-a:focus-visible:outline-none prose-a:rounded-sm">
+  <div class="py-14 md:py-16">
+    <article class="container mx-auto max-w-4xl px-4">
+      <div class="prose prose-lg dark:prose-invert mx-auto max-w-none rounded-xl border border-border bg-surface-raised p-6 dark:border-dark-border dark:bg-dark-surface-raised md:p-10 prose-a:focus-visible:ring-2 prose-a:focus-visible:ring-primary prose-a:focus-visible:outline-none prose-a:rounded-sm">
         <p>En ArceApps, nos tomamos muy en serio su privacidad. Esta Política de Privacidad describe cómo recopilamos, usamos y compartimos su información cuando utiliza nuestras aplicaciones móviles y nuestro sitio web.</p>
 
         <h2>1. Datos técnicos y de uso</h2>
