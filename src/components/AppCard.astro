@@ -1,4 +1,8 @@
 ---
+import { optimizeGooglePlayImage } from "../utils/image-optimization";
+import Card from "./Card.astro";
+import DeviceFrame from "./DeviceFrame.astro";
+
 interface Props {
   title: string;
   description: string;
@@ -9,6 +13,14 @@ interface Props {
   ctaText?: string;
   isExternal?: boolean;
   compact?: boolean;
+  screenshots?: string[];
+  heroImage?: string;
+  version?: string;
+  rating?: number;
+  tags?: string[];
+  googlePlayUrl?: string;
+  indexLabel?: string;
+  playCtaText?: string;
 }
 
 const {
@@ -21,59 +33,150 @@ const {
   ctaText = "Google Play",
   isExternal = true,
   compact = false,
+  screenshots = [],
+  heroImage,
+  version,
+  rating,
+  tags = [],
+  googlePlayUrl,
+  indexLabel,
+  playCtaText = "Google Play",
 } = Astro.props;
 
-import { optimizeGooglePlayImage } from "../utils/image-optimization";
-import Card from "./Card.astro";
+const previewShots = screenshots.slice(0, 2);
+const hasVisualStage = previewShots.length > 0 || Boolean(heroImage);
+const resolvedIconSrc = realIconUrl
+  ? optimizeGooglePlayImage(realIconUrl, 128, "square")
+  : undefined;
 ---
 
 <Card
-  href={link}
-  target={isExternal ? "_blank" : undefined}
-  rel={isExternal ? "noopener noreferrer" : undefined}
   variant="app"
-  ariaLabel={title}
+  class="flex flex-col"
 >
-  <div class:list={["flex h-full p-5 sm:p-6", compact ? "items-start gap-4" : "flex-col"]}>
-    <!-- Icon -->
-    <div
-      class={`flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border dark:border-dark-border ${!realIconUrl ? `${color} text-white` : "bg-surface-subtle dark:bg-dark-surface-subtle"} ${compact ? "" : "mb-5"}`}
-    >
-      {
-        realIconUrl ? (
+  {hasVisualStage && (
+    <div class="workbench-grid relative border-b border-border bg-surface-subtle px-5 pt-5 pb-0 dark:border-dark-border dark:bg-dark-surface-subtle">
+      <div class="mb-3 flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="inline-flex items-center gap-1.5">
+          {indexLabel && <span class="font-bold text-secondary">[{indexLabel}]</span>}
+          <span>Android</span>
+        </span>
+        <div class="flex items-center gap-2">
+          {rating && (
+            <span class="inline-flex items-center gap-0.5 rounded border border-border bg-surface-raised px-1.5 py-0.5 font-semibold text-on-surface dark:border-dark-border dark:bg-dark-surface-raised dark:text-dark-on-surface">
+              {rating}
+              <span class="material-icons text-[12px] text-secondary" aria-hidden="true">star</span>
+            </span>
+          )}
+          {version && (
+            <span class="rounded border border-border bg-surface-raised px-1.5 py-0.5 text-[11px] dark:border-dark-border dark:bg-dark-surface-raised">
+              v{version}
+            </span>
+          )}
+        </div>
+      </div>
+
+      {previewShots.length > 0 ? (
+        <div class="relative flex h-44 items-end justify-center gap-3 overflow-hidden pt-2 sm:h-48">
+          {previewShots.map((shot, idx) => (
+            <div class:list={[
+              "w-[42%] max-w-[144px] shrink-0",
+              idx === 0 ? "translate-y-2" : "translate-y-6 opacity-95",
+            ]}>
+              <DeviceFrame
+                src={optimizeGooglePlayImage(shot, 420, "width") ?? shot}
+                alt={`${title} preview ${idx + 1}`}
+                size="xs"
+                class="w-full"
+              />
+            </div>
+          ))}
+        </div>
+      ) : (
+        heroImage && (
+          <div class="relative flex h-40 items-center justify-center overflow-hidden pb-4 sm:h-44">
+            <img
+              src={optimizeGooglePlayImage(heroImage, 640, "width")}
+              alt={title}
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full rounded-lg border border-border object-cover dark:border-dark-border"
+            />
+          </div>
+        )
+      )}
+    </div>
+  )}
+
+  <div class="flex flex-1 flex-col p-5 sm:p-6">
+    <!-- Identity Header -->
+    <div class="mb-4 flex items-center gap-3.5">
+      <div
+        class={`flex h-13 w-13 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border elevation-1 dark:border-dark-border ${!resolvedIconSrc ? `${color} text-white` : "bg-surface-subtle dark:bg-dark-surface-subtle"}`}
+      >
+        {resolvedIconSrc ? (
           <img
-            src={optimizeGooglePlayImage(realIconUrl, 112, "square")}
+            src={resolvedIconSrc}
             alt={`${title} icon`}
             loading="lazy"
             decoding="async"
-            width="56"
-            height="56"
+            width="52"
+            height="52"
             class="h-full w-full object-cover"
           />
         ) : (
           <span class="material-icons text-2xl" aria-hidden="true">{icon}</span>
-        )
-      }
+        )}
+      </div>
+
+      <div class="min-w-0 flex-1">
+        <h3 class="truncate text-lg font-extrabold tracking-tight text-on-surface transition-colors group-hover:text-primary motion-reduce:transition-none dark:text-dark-on-surface sm:text-xl">
+          <a
+            href={link}
+            target={isExternal ? "_blank" : undefined}
+            rel={isExternal ? "noopener noreferrer" : undefined}
+            data-astro-prefetch={!isExternal ? "" : undefined}
+            class="rounded after:absolute after:inset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-dark-focus"
+          >
+            {title}
+          </a>
+        </h3>
+        {tags.length > 0 && (
+          <div class="mt-1 flex flex-wrap gap-1.5">
+            {tags.slice(0, 3).map((tag) => (
+              <span class="rounded border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] font-medium text-on-surface-variant dark:border-dark-border dark:bg-dark-surface-subtle dark:text-dark-on-surface-variant">
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
 
-    <!-- Content -->
-    <div class:list={["min-w-0", compact && "flex flex-1 flex-col self-stretch"]}>
-      <h3
-        class:list={["font-bold tracking-tight text-on-surface transition-colors group-hover:text-primary motion-reduce:transition-none dark:text-dark-on-surface", compact ? "mb-1.5 text-lg" : "mb-2.5 text-xl"]}
-      >
-        {title}
-      </h3>
-      <p
-        class:list={["flex-grow leading-relaxed text-on-surface-variant dark:text-dark-on-surface-variant", compact ? "line-clamp-2 text-sm" : "line-clamp-3 text-sm"]}
-      >
-        {description}
-      </p>
+    <!-- Description -->
+    <p class="flex-grow text-sm leading-relaxed text-on-surface-variant dark:text-dark-on-surface-variant line-clamp-3">
+      {description}
+    </p>
 
-      <!-- Action -->
-      <div class:list={["flex items-center font-mono text-xs font-bold text-primary", compact ? "mt-3.5" : "mt-5"]}>
+    <!-- Action Bar -->
+    <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 dark:border-dark-border">
+      <span class="inline-flex items-center gap-1 font-mono text-xs font-bold text-primary transition-colors group-hover:text-primary-strong motion-reduce:transition-none">
         <span>{ctaText}</span>
-        <span class="material-icons ml-1 text-sm" aria-hidden="true">arrow_forward</span>
-      </div>
+        <span class="material-icons text-sm" aria-hidden="true">arrow_forward</span>
+      </span>
+
+      {googlePlayUrl && !isExternal && (
+        <a
+          href={googlePlayUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${title} — ${playCtaText}`}
+          class="relative z-10 inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 py-1.5 font-mono text-xs font-semibold text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none dark:border-dark-border-strong dark:bg-dark-surface dark:text-dark-on-surface dark:hover:border-dark-focus dark:hover:text-primary"
+        >
+          <span class="material-icons text-sm" aria-hidden="true">shop</span>
+          <span>{playCtaText}</span>
+        </a>
+      )}
     </div>
   </div>
 </Card>

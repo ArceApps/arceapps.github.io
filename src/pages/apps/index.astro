@@ -1,10 +1,17 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import AppCard from "../../components/AppCard.astro";
+import DeviceFrame from "../../components/DeviceFrame.astro";
 import PageIntro from "../../components/PageIntro.astro";
 import { getCollection } from "astro:content";
 import { isPublished } from "../../utils/publishing";
 import { useTranslations } from "../../i18n/utils";
+import { optimizeGooglePlayImage } from "../../utils/image-optimization";
+import {
+  extractAppHighlights,
+  getCatalogTags,
+  resolveAppIcon,
+} from "../../utils/app-showcase";
 
 const t = useTranslations('en');
 const apps = (await getCollection("apps", ({ data, id }) => !data.draft && isPublished(data.pubDate) && id.startsWith('en/'))).sort(
@@ -13,9 +20,30 @@ const apps = (await getCollection("apps", ({ data, id }) => !data.draft && isPub
 const featured = apps.find((app) => app.slug.split('/').pop() === 'radiohub');
 const otherApps = apps.filter((app) => app !== featured);
 const linkPrefix = '';
+
+const openSourceCount = apps.filter((app) => Boolean(app.data.repoUrl)).length;
+const catalogTags = getCatalogTags(otherApps);
+const featuredSlug = featured?.slug.split('/').pop() ?? '';
+const featuredIcon = featured ? resolveAppIcon(featuredSlug, featured.data.realIconUrl) : undefined;
+const featuredHighlights = featured ? extractAppHighlights(featured.body, 3) : [];
+const featuredShots = (featured?.data.screenshots ?? []).slice(0, 3);
+
+const studioStats = [
+  { label: t('apps.stat_shipped'), value: String(apps.length).padStart(2, '0') },
+  { label: t('apps.stat_open_source'), value: String(openSourceCount).padStart(2, '0') },
+  { label: t('apps.stat_platform'), value: t('apps.stat_platform_value') },
+  { label: t('apps.stat_craft'), value: t('apps.stat_craft_value') },
+];
+
+const principles = [
+  { num: '01', icon: 'security', title: t('apps.principle_privacy_title'), body: t('apps.principle_privacy_body') },
+  { num: '02', icon: 'android', title: t('apps.principle_native_title'), body: t('apps.principle_native_body') },
+  { num: '03', icon: 'palette', title: t('apps.principle_design_title'), body: t('apps.principle_design_body') },
+  { num: '04', icon: 'code', title: t('apps.principle_craft_title'), body: t('apps.principle_craft_body') },
+];
 ---
 
-<Layout title={`${t('apps.title')} - ArceApps`}>
+<Layout title={`${t('apps.title')} - ArceApps`} description={t('apps.subtitle')}>
   <script
     type="application/ld+json"
     set:html={JSON.stringify({
@@ -28,91 +56,328 @@ const linkPrefix = '';
     }).replace(/</g, "\\u003C")}
   />
 
+  <!-- Studio Header Band -->
   <section class="workbench-grid border-b border-border bg-surface-subtle px-4 py-14 dark:border-dark-border dark:bg-dark-surface-subtle md:py-18">
     <div class="mx-auto max-w-7xl md:px-2">
       <PageIntro eyebrow="~/apps · Google Play" title={t('apps.title')} description={t('apps.subtitle')} />
+
+      <!-- Real Catalog Telemetry Strip -->
+      <dl class="mx-auto grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border dark:border-dark-border dark:bg-dark-border sm:grid-cols-4">
+        {studioStats.map((stat) => (
+          <div class="bg-surface-raised px-4 py-3.5 dark:bg-dark-surface-raised">
+            <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-on-surface-variant dark:text-dark-on-surface-variant">
+              {stat.label}
+            </dt>
+            <dd class="mt-1 font-mono text-sm font-bold text-on-surface dark:text-dark-on-surface sm:text-base">
+              {stat.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 
+  <!-- [01] Flagship App Showcase -->
   {featured && (
     <section class="border-b border-border bg-surface py-14 dark:border-dark-border dark:bg-dark-surface md:py-18">
       <div class="mx-auto max-w-7xl px-4 md:px-6">
-        <div class="mb-6 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-primary">
-          <span class="h-2 w-2 rounded-full bg-secondary" aria-hidden="true"></span>
-          <span>Featured application</span>
-        </div>
-
-        <div class="grid gap-8 rounded-2xl border border-border bg-surface-raised p-6 elevation-1 dark:border-dark-border dark:bg-dark-surface-raised md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:p-10">
-          <div class="flex flex-col justify-center">
-            <h2 class="text-3xl font-extrabold tracking-tight text-on-surface dark:text-dark-on-surface">{featured.data.title}</h2>
-            <p class="mt-2 font-mono text-xs text-primary">Radio the way you like it</p>
-            <p class="mt-4 max-w-lg text-base leading-relaxed text-on-surface-variant dark:text-dark-on-surface-variant md:text-lg">{featured.data.description}</p>
-            <div class="mt-7 flex flex-wrap gap-3">
-              <a href={`${linkPrefix}/apps/${featured.slug.split('/').pop()}`} class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                View app <span class="material-icons text-base" aria-hidden="true">arrow_forward</span>
-              </a>
-              {featured.data.googlePlayUrl && (
-                <a href={featured.data.googlePlayUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-5 py-2.5 font-mono text-xs font-semibold text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-dark-border-strong dark:bg-dark-surface dark:text-dark-on-surface">
-                  <span class="material-icons text-base" aria-hidden="true">shop</span>
-                  Google Play
-                </a>
-              )}
-            </div>
-            <div class="mt-6 flex flex-wrap gap-1.5">
-              {featured.data.tags?.map((tag) => (
-                <span class="rounded border border-border bg-surface-subtle px-2.5 py-0.5 font-mono text-xs font-medium text-on-surface-variant dark:border-dark-border dark:bg-dark-surface-subtle dark:text-dark-on-surface-variant">
-                  {tag}
-                </span>
-              ))}
-            </div>
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.14em] text-primary">
+            <span class="text-secondary" aria-hidden="true">[01]</span>
+            <span class="h-1.5 w-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+            <span>{t('apps.featured_label')}</span>
           </div>
-
-          <div class="workbench-grid relative flex min-h-64 items-end justify-center gap-2 overflow-hidden rounded-xl border border-border bg-surface-subtle px-4 pt-7 dark:border-dark-border dark:bg-dark-surface-subtle sm:min-h-80">
-            {(featured.data.screenshots || []).slice(0,3).map((shot, index) => (
-              <img src={shot} alt={`${featured.data.title} screenshot ${index + 1}`} loading="lazy" decoding="async" class:list={["w-[29%] max-w-44 rounded-t-lg border border-border-strong object-contain shadow-lg dark:border-dark-border-strong", index === 1 ? "relative z-10 w-[34%]" : "translate-y-4"]} />
-            ))}
-            {(!featured.data.screenshots || featured.data.screenshots.length === 0) && featured.data.heroImage && (
-              <img src={featured.data.heroImage} alt={featured.data.title} class="h-auto w-full object-contain" loading="lazy" />
+          <div class="flex items-center gap-2 font-mono text-xs text-on-surface-variant dark:text-dark-on-surface-variant">
+            {featured.data.version && (
+              <span class="rounded border border-border bg-surface-subtle px-2 py-0.5 dark:border-dark-border dark:bg-dark-surface-subtle">
+                v{featured.data.version}
+              </span>
+            )}
+            {featured.data.lastUpdated && (
+              <span>{t('apps.updated')}: {featured.data.lastUpdated}</span>
             )}
           </div>
         </div>
+
+        <article class="grid gap-8 overflow-hidden rounded-2xl border border-border bg-surface-raised p-6 elevation-1 dark:border-dark-border dark:bg-dark-surface-raised lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:p-10">
+          <!-- Copy, Highlights & Actions -->
+          <div class="flex flex-col justify-center">
+            <div class="flex items-center gap-4">
+              {featuredIcon ? (
+                <img
+                  src={optimizeGooglePlayImage(featuredIcon, 128, 'square')}
+                  alt={`${t('apps.icon_alt')} ${featured.data.title}`}
+                  width="64"
+                  height="64"
+                  class="h-16 w-16 shrink-0 rounded-2xl border border-border bg-surface-subtle object-cover elevation-1 dark:border-dark-border dark:bg-dark-surface-subtle"
+                />
+              ) : (
+                <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-border bg-primary text-white dark:border-dark-border">
+                  <span class="material-icons text-3xl" aria-hidden="true">{featured.data.icon}</span>
+                </div>
+              )}
+
+              <div>
+                <h2 class="text-3xl font-extrabold tracking-tight text-on-surface dark:text-dark-on-surface sm:text-4xl">
+                  {featured.data.title}
+                </h2>
+                <p class="mt-1 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-primary">
+                  {t('apps.featured_tagline')}
+                </p>
+              </div>
+            </div>
+
+            <p class="mt-5 max-w-xl text-base leading-relaxed text-on-surface-variant dark:text-dark-on-surface-variant md:text-lg">
+              {featured.data.description}
+            </p>
+
+            {featuredHighlights.length > 0 && (
+              <ul class="mt-6 space-y-2.5 border-y border-border py-5 dark:border-dark-border">
+                {featuredHighlights.map((item) => (
+                  <li class="flex items-start gap-2.5 text-sm leading-relaxed text-on-surface-variant dark:text-dark-on-surface-variant">
+                    <span class="material-icons mt-0.5 text-base text-secondary" aria-hidden="true">check_circle</span>
+                    <span>
+                      <strong class="font-semibold text-on-surface dark:text-dark-on-surface">{item.title}:</strong>{' '}
+                      {item.description}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <a
+                href={`${linkPrefix}/apps/${featuredSlug}`}
+                data-astro-prefetch
+                class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none"
+              >
+                {t('apps.explore_app')}
+                <span class="material-icons text-base" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              {featured.data.googlePlayUrl && (
+                <a
+                  href={featured.data.googlePlayUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-5 py-2.5 font-mono text-xs font-semibold text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none dark:border-dark-border-strong dark:bg-dark-surface dark:text-dark-on-surface dark:hover:border-dark-focus dark:hover:text-primary"
+                >
+                  <span class="material-icons text-base" aria-hidden="true">shop</span>
+                  {t('apps.get_on_play')}
+                </a>
+              )}
+
+              {featured.data.repoUrl && (
+                <a
+                  href={featured.data.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-surface px-4 py-2.5 font-mono text-xs font-semibold text-on-surface-variant transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none dark:border-dark-border dark:bg-dark-surface dark:text-dark-on-surface-variant dark:hover:border-dark-focus dark:hover:text-primary"
+                >
+                  <span class="material-icons text-base" aria-hidden="true">code</span>
+                  {t('apps.code')}
+                </a>
+              )}
+            </div>
+
+            {featured.data.tags && featured.data.tags.length > 0 && (
+              <div class="mt-6 flex flex-wrap gap-1.5">
+                {featured.data.tags.map((tag) => (
+                  <span class="rounded border border-border bg-surface-subtle px-2.5 py-0.5 font-mono text-xs font-medium text-on-surface-variant dark:border-dark-border dark:bg-dark-surface-subtle dark:text-dark-on-surface-variant">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <!-- Triptych Hardware Device Stage -->
+          <div class="workbench-grid relative flex min-h-72 flex-col justify-between overflow-hidden rounded-xl border border-border bg-surface-subtle px-4 pt-4 pb-0 dark:border-dark-border dark:bg-dark-surface-subtle sm:min-h-[420px] sm:px-6">
+            <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-on-surface-variant dark:text-dark-on-surface-variant">
+              <span>{featured.data.title} · UI</span>
+              <span>{(featured.data.screenshots?.length ?? 0)} {t('apps.screenshots_count')}</span>
+            </div>
+
+            {featuredShots.length > 0 ? (
+              <div class="mt-4 flex items-end justify-center gap-2.5 sm:gap-4">
+                {featuredShots.map((shot, index) => (
+                  <div
+                    class:list={[
+                      'shrink-0',
+                      index === 1
+                        ? 'relative z-10 w-[38%] max-w-[196px] translate-y-2'
+                        : 'w-[29%] max-w-[152px] translate-y-7 opacity-95',
+                    ]}
+                  >
+                    <DeviceFrame
+                      src={shot}
+                      alt={`${featured.data.title} ${t('apps.screenshot_alt')} ${index + 1}`}
+                      size={index === 1 ? 'md' : 'sm'}
+                      priority={index === 1}
+                      class="w-full"
+                    />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              featured.data.heroImage && (
+                <div class="my-auto py-6">
+                  <img
+                    src={featured.data.heroImage}
+                    alt={featured.data.title}
+                    class="h-auto w-full rounded-lg border border-border object-contain dark:border-dark-border"
+                    loading="eager"
+                  />
+                </div>
+              )
+            )}
+          </div>
+        </article>
       </div>
     </section>
   )}
 
-  <section class="bg-surface-subtle/60 py-14 dark:bg-dark-surface-subtle/50 md:py-16">
+  <!-- [02] Full Catalog + Category Filter -->
+  <section class="bg-surface-subtle/60 py-14 dark:bg-dark-surface-subtle/50 md:py-18">
     <div class="mx-auto max-w-7xl px-4 md:px-6">
-      <div class="mb-6 font-mono text-xs font-bold uppercase tracking-[0.14em] text-on-surface-variant dark:text-dark-on-surface-variant">
-        <span class="mr-1.5 text-secondary" aria-hidden="true">//</span>Catalog
-      </div>
-      {otherApps.length > 0 ? (
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
-          {otherApps.map((app) => (
-            <AppCard title={app.data.title} description={app.data.description} icon={app.data.icon}
-              realIconUrl={app.data.realIconUrl} link={`${linkPrefix}/apps/${app.slug.split('/').pop()}`}
-              isExternal={false} compact={true} ctaText={t('common.read_more')} />
-          ))}
+      <div class="mb-8 flex flex-col gap-5 border-b border-border pb-5 dark:border-dark-border md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="mr-2 text-secondary" aria-hidden="true">[02]</span>
+            {t('apps.catalog_label')}
+          </p>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-on-surface dark:text-dark-on-surface md:text-3xl">
+            {t('apps.catalog_heading')}
+          </h2>
         </div>
-      ) : !featured && <p class="rounded-xl border border-border bg-surface-raised p-8 text-center dark:border-dark-border dark:bg-dark-surface-raised">{t('apps.empty')}</p>}
+
+        {catalogTags.length > 1 && (
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label={t('apps.filter_aria')}>
+            <button
+              type="button"
+              data-app-filter="all"
+              aria-pressed="true"
+              class="app-filter-btn rounded-lg border border-primary bg-primary px-3 py-1.5 font-mono text-xs font-semibold text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none"
+            >
+              {t('apps.filter_all')}
+            </button>
+            {catalogTags.map((tag) => (
+              <button
+                type="button"
+                data-app-filter={tag.toLowerCase()}
+                aria-pressed="false"
+                class="app-filter-btn rounded-lg border border-border bg-surface-raised px-3 py-1.5 font-mono text-xs font-semibold text-on-surface-variant transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none dark:border-dark-border dark:bg-dark-surface-raised dark:text-dark-on-surface-variant"
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {otherApps.length > 0 ? (
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {otherApps.map((app, index) => {
+            const slug = app.slug.split('/').pop() ?? '';
+            const tagList = (app.data.tags ?? []).map((item) => item.toLowerCase()).join(',');
+            return (
+              <div data-app-card data-app-tags={tagList} class="h-full">
+                <AppCard
+                  title={app.data.title}
+                  description={app.data.description}
+                  icon={app.data.icon}
+                  realIconUrl={resolveAppIcon(slug, app.data.realIconUrl)}
+                  link={`${linkPrefix}/apps/${slug}`}
+                  isExternal={false}
+                  compact={true}
+                  ctaText={t('apps.explore_app')}
+                  playCtaText={t('apps.get_on_play')}
+                  screenshots={app.data.screenshots}
+                  heroImage={app.data.heroImage}
+                  version={app.data.version}
+                  rating={app.data.rating}
+                  tags={app.data.tags}
+                  googlePlayUrl={app.data.googlePlayUrl}
+                  indexLabel={String(index + 2).padStart(2, '0')}
+                />
+              </div>
+            );
+          })}
+        </div>
+      ) : !featured && (
+        <p class="rounded-xl border border-border bg-surface-raised p-8 text-center dark:border-dark-border dark:bg-dark-surface-raised">
+          {t('apps.empty')}
+        </p>
+      )}
     </div>
   </section>
 
-  <section class="border-t border-border bg-surface py-14 dark:border-dark-border dark:bg-dark-surface">
+  <!-- [03] Studio Craft Standards -->
+  <section class="border-t border-border bg-surface py-14 dark:border-dark-border dark:bg-dark-surface md:py-18">
     <div class="mx-auto max-w-7xl px-4 md:px-6">
+      <div class="mb-8">
+        <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="mr-2 text-secondary" aria-hidden="true">[03]</span>
+          {t('apps.principles_label')}
+        </p>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-on-surface dark:text-dark-on-surface md:text-3xl">
+          {t('apps.principles_heading')}
+        </h2>
+      </div>
+
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          { icon: 'security', title: 'Privacy', body: 'Software built with respect for its users.' },
-          { icon: 'android', title: 'Native Android', body: 'Apps engineered for everyday use.' },
-          { icon: 'palette', title: 'Thoughtful design', body: 'Useful, readable, uncluttered interfaces.' },
-          { icon: 'code', title: 'Independent craft', body: 'Products maintained with attention to detail.' }
-        ].map((item) => (
+        {principles.map((item) => (
           <div class="rounded-xl border border-border bg-surface-raised p-5 dark:border-dark-border dark:bg-dark-surface-raised">
-            <span class="material-icons text-2xl text-primary" aria-hidden="true">{item.icon}</span>
-            <h3 class="mt-3 text-base font-bold text-on-surface dark:text-dark-on-surface">{item.title}</h3>
+            <div class="flex items-center justify-between">
+              <span class="material-icons text-2xl text-primary" aria-hidden="true">{item.icon}</span>
+              <span class="font-mono text-xs font-bold text-secondary" aria-hidden="true">[{item.num}]</span>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-on-surface dark:text-dark-on-surface">{item.title}</h3>
             <p class="mt-1.5 text-sm leading-relaxed text-on-surface-variant dark:text-dark-on-surface-variant">{item.body}</p>
           </div>
         ))}
       </div>
     </div>
   </section>
+
+  <script>
+    function initAppFilters() {
+      const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-app-filter]')];
+      const cards = [...document.querySelectorAll<HTMLElement>('[data-app-card]')];
+      if (buttons.length === 0 || cards.length === 0) return;
+
+      const setActive = (selected: string) => {
+        buttons.forEach((btn) => {
+          const active = btn.dataset.appFilter === selected;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.classList.toggle('bg-primary', active);
+          btn.classList.toggle('border-primary', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('bg-surface-raised', !active);
+          btn.classList.toggle('border-border', !active);
+          btn.classList.toggle('text-on-surface-variant', !active);
+          btn.classList.toggle('dark:bg-dark-surface-raised', !active);
+          btn.classList.toggle('dark:border-dark-border', !active);
+          btn.classList.toggle('dark:text-dark-on-surface-variant', !active);
+        });
+
+        cards.forEach((card) => {
+          const tags = (card.dataset.appTags || '').split(',').filter(Boolean);
+          const visible = selected === 'all' || tags.includes(selected);
+          card.hidden = !visible;
+        });
+      };
+
+      buttons.forEach((btn) => {
+        if (btn.dataset.filterBound) return;
+        btn.dataset.filterBound = 'true';
+        btn.addEventListener('click', () => {
+          setActive(btn.dataset.appFilter || 'all');
+        });
+      });
+    }
+
+    document.addEventListener('astro:page-load', initAppFilters);
+    if (document.readyState !== 'loading') initAppFilters();
+  </script>
 </Layout>

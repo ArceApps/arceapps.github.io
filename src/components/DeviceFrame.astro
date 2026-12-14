@@ -1,0 +1,72 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  priority?: boolean;
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  size = 'md',
+  priority = false,
+  class: customClass = '',
+} = Astro.props;
+
+const frameSizes: Record<NonNullable<Props['size']>, string> = {
+  xs: 'rounded-[0.95rem] p-[4px]',
+  sm: 'rounded-[1.2rem] p-[5px]',
+  md: 'rounded-[1.5rem] p-[6px]',
+  lg: 'rounded-[1.75rem] p-[7px]',
+};
+
+const screenRadii: Record<NonNullable<Props['size']>, string> = {
+  xs: 'rounded-[0.7rem]',
+  sm: 'rounded-[0.9rem]',
+  md: 'rounded-[1.15rem]',
+  lg: 'rounded-[1.35rem]',
+};
+
+const notchSizes: Record<NonNullable<Props['size']>, string> = {
+  xs: 'h-1 w-6 top-[6px]',
+  sm: 'h-1.5 w-8 top-[7px]',
+  md: 'h-1.5 w-10 top-[9px]',
+  lg: 'h-2 w-12 top-[10px]',
+};
+---
+
+<div
+  class:list={[
+    'relative inline-block border border-border-strong bg-[#18181B] elevation-2 dark:border-dark-border-strong dark:bg-[#0D0D0F]',
+    frameSizes[size],
+    customClass,
+  ]}
+>
+  <!-- Subtle hardware speaker/camera pill -->
+  <span
+    class:list={[
+      'pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 rounded-full bg-white/15',
+      notchSizes[size],
+    ]}
+    aria-hidden="true"
+  ></span>
+
+  <!-- Screen viewport -->
+  <div
+    class:list={[
+      'relative overflow-hidden border border-white/10 bg-[#121214]',
+      screenRadii[size],
+    ]}
+  >
+    <img
+      src={src}
+      alt={alt}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchpriority={priority ? 'high' : undefined}
+      class="block h-full w-full object-cover object-top"
+    />
+  </div>
+</div>

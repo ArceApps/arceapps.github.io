@@ -1,29 +1,178 @@
 ---
+import { optimizeGooglePlayImage } from "../utils/image-optimization";
+import { useTranslations } from "../i18n/utils";
+
 interface Props {
   screenshots: string[];
   lang: 'es' | 'en';
   label: string;
+  appTitle?: string;
 }
-const { screenshots, lang, label } = Astro.props;
+
+const { screenshots, lang, label, appTitle } = Astro.props;
+const t = useTranslations(lang);
 const es = lang === 'es';
+const hasMultiple = screenshots.length > 1;
+const initialShot = screenshots[0];
+const totalPadded = String(screenshots.length).padStart(2, '0');
+const altBase = appTitle ? `${appTitle} — ${t('apps.screenshot_alt')}` : t('apps.screenshot_alt');
 ---
 
-<div class="app-gallery grid grid-cols-2 gap-4 rounded-xl border border-border bg-surface-raised p-4 dark:border-dark-border dark:bg-dark-surface-raised sm:grid-cols-3 lg:grid-cols-4" aria-label={label}>
-  {screenshots.map((screenshot, index) => (
-    <button type="button" class="app-gallery-thumb group aspect-[3/4] overflow-hidden rounded-lg border border-border bg-surface-subtle p-1.5 transition hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-dark-border dark:bg-dark-surface-subtle" data-gallery-index={index} aria-label={`${es ? 'Ampliar captura' : 'Enlarge screenshot'} ${index + 1}`}>
-      <img src={screenshot} alt={`${es ? 'Captura de pantalla' : 'Screenshot'} ${index + 1}`} class="h-full w-full rounded object-contain" loading="lazy" decoding="async" />
-    </button>
-  ))}
-</div>
-<dialog class="app-gallery-dialog m-auto w-[min(95vw,920px)] max-h-[94svh] rounded-xl border border-border-strong bg-surface-raised p-4 text-on-surface elevation-3 dark:border-dark-border-strong dark:bg-dark-surface-raised dark:text-dark-on-surface md:p-6" aria-label={label}>
-  <div class="mb-4 flex items-center justify-between gap-4 border-b border-border pb-3 dark:border-dark-border">
-    <span class="app-gallery-counter font-mono text-xs font-semibold text-on-surface-variant dark:text-dark-on-surface-variant" aria-live="polite"></span>
-    <button type="button" class="app-gallery-close flex h-9 w-9 items-center justify-center rounded-lg border border-border hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-dark-border" aria-label={es ? 'Cerrar galería' : 'Close gallery'}><span class="material-icons text-xl" aria-hidden="true">close</span></button>
+<div
+  class="app-gallery overflow-hidden rounded-2xl border border-border bg-surface-raised elevation-1 dark:border-dark-border dark:bg-dark-surface-raised"
+  aria-label={label}
+>
+  <!-- Top Architectural Stage Bar -->
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-subtle/80 px-4 py-3 dark:border-dark-border dark:bg-dark-surface-subtle/80 sm:px-5">
+    <div class="flex items-center gap-2.5 font-mono text-xs text-on-surface-variant dark:text-dark-on-surface-variant">
+      <span class="app-gallery-stage-counter font-bold text-primary" aria-live="polite">
+        01 / {totalPadded}
+      </span>
+      <span class="hidden text-border-strong dark:text-dark-border-strong sm:inline" aria-hidden="true">·</span>
+      <span class="hidden sm:inline">{t('apps.gallery_hint')}</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      {hasMultiple && (
+        <div class="inline-flex items-center gap-1">
+          <button
+            type="button"
+            class="app-gallery-stage-prev inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface-raised text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none dark:border-dark-border dark:bg-dark-surface-raised dark:text-dark-on-surface"
+            aria-label={t('apps.gallery_prev')}
+          >
+            <span class="material-icons text-lg" aria-hidden="true">chevron_left</span>
+          </button>
+          <button
+            type="button"
+            class="app-gallery-stage-next inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface-raised text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none dark:border-dark-border dark:bg-dark-surface-raised dark:text-dark-on-surface"
+            aria-label={t('apps.gallery_next')}
+          >
+            <span class="material-icons text-lg" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      )}
+
+      <button
+        type="button"
+        class="app-gallery-open-modal inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-strong bg-surface-raised px-3 font-mono text-xs font-semibold text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none dark:border-dark-border-strong dark:bg-dark-surface-raised dark:text-dark-on-surface"
+        aria-label={t('apps.gallery_zoom')}
+      >
+        <span class="material-icons text-base" aria-hidden="true">zoom_in</span>
+        <span class="hidden sm:inline">{t('apps.gallery_zoom')}</span>
+      </button>
+    </div>
   </div>
+
+  <!-- Interactive Device Stage -->
+  <div class="workbench-grid relative flex items-center justify-center bg-surface-subtle px-4 py-7 dark:bg-dark-surface-subtle sm:px-8 sm:py-9">
+    <button
+      type="button"
+      class="app-gallery-stage-trigger group relative flex max-w-full cursor-zoom-in items-center justify-center rounded-[1.75rem] border border-border-strong bg-[#18181B] p-[7px] elevation-2 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus/40 motion-reduce:transition-none dark:border-dark-border-strong dark:bg-[#0D0D0F] dark:focus-visible:ring-dark-focus/40"
+      aria-label={`${es ? 'Ampliar captura' : 'Enlarge screenshot'} 1`}
+    >
+      <span
+        class="pointer-events-none absolute top-[10px] left-1/2 z-10 h-1.5 w-10 -translate-x-1/2 rounded-full bg-white/15"
+        aria-hidden="true"
+      ></span>
+      <div class="overflow-hidden rounded-[1.35rem] border border-white/10 bg-[#121214]">
+        <img
+          src={optimizeGooglePlayImage(initialShot, 900, 'width') ?? initialShot}
+          data-full-src={initialShot}
+          alt={`${altBase} 1`}
+          class="app-gallery-stage-image block max-h-[460px] w-auto max-w-[min(78vw,340px)] object-contain sm:max-h-[520px] sm:max-w-[min(75vw,560px)]"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+    </button>
+  </div>
+
+  <!-- Thumbnail Filmstrip -->
+  {hasMultiple && (
+    <div class="border-t border-border bg-surface-raised p-3.5 dark:border-dark-border dark:bg-dark-surface-raised sm:p-4">
+      <div class="flex gap-2.5 overflow-x-auto pb-1 sm:grid sm:grid-cols-4 sm:overflow-visible sm:pb-0 md:grid-cols-7 lg:grid-cols-8">
+        {screenshots.map((screenshot, index) => (
+          <button
+            type="button"
+            class:list={[
+              'app-gallery-thumb group relative aspect-[9/16] w-16 shrink-0 overflow-hidden rounded-lg border bg-surface-subtle p-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none dark:bg-dark-surface-subtle sm:w-auto',
+              index === 0
+                ? 'border-primary ring-1 ring-primary dark:border-dark-focus dark:ring-dark-focus'
+                : 'border-border hover:border-border-strong dark:border-dark-border dark:hover:border-dark-border-strong',
+            ]}
+            data-gallery-index={index}
+            data-full-src={screenshot}
+            data-stage-src={optimizeGooglePlayImage(screenshot, 900, 'width') ?? screenshot}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+            aria-label={`${t('apps.gallery_select')} ${index + 1}`}
+          >
+            <img
+              src={optimizeGooglePlayImage(screenshot, 240, 'width') ?? screenshot}
+              alt={`${altBase} ${index + 1}`}
+              class="h-full w-full rounded object-cover object-top"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="pointer-events-none absolute right-1 bottom-1 rounded bg-[#121214]/80 px-1 py-0.5 font-mono text-[10px] font-semibold text-[#F4F3F1]">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  )}
+</div>
+
+<dialog
+  class="app-gallery-dialog m-auto w-[min(95vw,980px)] max-h-[94svh] rounded-2xl border border-border-strong bg-surface-raised p-4 text-on-surface elevation-3 dark:border-dark-border-strong dark:bg-dark-surface-raised dark:text-dark-on-surface md:p-6"
+  aria-label={label}
+>
+  <div class="mb-4 flex items-center justify-between gap-4 border-b border-border pb-3 dark:border-dark-border">
+    <div class="flex items-center gap-3">
+      <span class="app-gallery-counter font-mono text-xs font-bold text-primary" aria-live="polite"></span>
+      {appTitle && (
+        <span class="hidden font-mono text-xs text-on-surface-variant dark:text-dark-on-surface-variant sm:inline">
+          {appTitle}
+        </span>
+      )}
+    </div>
+
+    <button
+      type="button"
+      class="app-gallery-close flex h-9 w-9 items-center justify-center rounded-lg border border-border text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none dark:border-dark-border dark:text-dark-on-surface"
+      aria-label={t('apps.gallery_close')}
+    >
+      <span class="material-icons text-xl" aria-hidden="true">close</span>
+    </button>
+  </div>
+
   <div class="flex items-center justify-between gap-2 sm:gap-4">
-    <button type="button" class="app-gallery-prev flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-dark-border" aria-label={es ? 'Captura anterior' : 'Previous screenshot'}><span class="material-icons" aria-hidden="true">chevron_left</span></button>
-    <img class="app-gallery-image min-h-0 max-h-[70svh] min-w-0 flex-1 object-contain" alt="" />
-    <button type="button" class="app-gallery-next flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-dark-border" aria-label={es ? 'Siguiente captura' : 'Next screenshot'}><span class="material-icons" aria-hidden="true">chevron_right</span></button>
+    {hasMultiple && (
+      <button
+        type="button"
+        class="app-gallery-prev flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-subtle text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none dark:border-dark-border dark:bg-dark-surface-subtle dark:text-dark-on-surface"
+        aria-label={t('apps.gallery_prev')}
+      >
+        <span class="material-icons" aria-hidden="true">chevron_left</span>
+      </button>
+    )}
+
+    <div class="workbench-grid flex min-h-0 flex-1 items-center justify-center rounded-xl border border-border bg-surface-subtle p-3 dark:border-dark-border dark:bg-dark-surface-subtle sm:p-5">
+      <img
+        class="app-gallery-image min-h-0 max-h-[72svh] w-auto max-w-full rounded-lg border border-border-strong object-contain elevation-2 dark:border-dark-border-strong"
+        alt=""
+      />
+    </div>
+
+    {hasMultiple && (
+      <button
+        type="button"
+        class="app-gallery-next flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-subtle text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none dark:border-dark-border dark:bg-dark-surface-subtle dark:text-dark-on-surface"
+        aria-label={t('apps.gallery_next')}
+      >
+        <span class="material-icons" aria-hidden="true">chevron_right</span>
+      </button>
+    )}
   </div>
 </dialog>
 
@@ -32,42 +181,101 @@ const es = lang === 'es';
     document.querySelectorAll<HTMLElement>('.app-gallery').forEach((gallery) => {
       if (gallery.dataset.galleryReady) return;
       gallery.dataset.galleryReady = 'true';
+
       const dialog = gallery.nextElementSibling as HTMLDialogElement | null;
       if (!dialog || !('showModal' in dialog)) return;
+
       const thumbs = [...gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-index]')];
+      const stageImg = gallery.querySelector<HTMLImageElement>('.app-gallery-stage-image');
+      const stageCounter = gallery.querySelector<HTMLElement>('.app-gallery-stage-counter');
+      const stageTrigger = gallery.querySelector<HTMLButtonElement>('.app-gallery-stage-trigger');
+      const openModalBtn = gallery.querySelector<HTMLButtonElement>('.app-gallery-open-modal');
       const preview = dialog.querySelector<HTMLImageElement>('.app-gallery-image');
       const counter = dialog.querySelector<HTMLElement>('.app-gallery-counter');
-      if (!preview || !counter || thumbs.length === 0) return;
+
+      if (!preview || !counter || !stageImg) return;
+
+      const total = Math.max(thumbs.length, 1);
       let current = 0;
+
+      const pad = (n: number) => String(n).padStart(2, '0');
+
       const update = () => {
-        const img = thumbs[current].querySelector('img');
-        if (!img) return;
-        preview.src = img.src;
-        preview.alt = img.alt;
-        counter.textContent = `${current + 1} / ${thumbs.length}`;
+        const activeThumb = thumbs[current];
+        const thumbImg = activeThumb?.querySelector('img');
+        const fullSrc = activeThumb?.dataset.fullSrc || stageImg.dataset.fullSrc || stageImg.src;
+        const stageSrc = activeThumb?.dataset.stageSrc || fullSrc;
+        const alt = thumbImg?.alt || stageImg.alt;
+
+        stageImg.src = stageSrc;
+        stageImg.alt = alt;
+        preview.src = fullSrc;
+        preview.alt = alt;
+
+        const formatted = `${pad(current + 1)} / ${pad(total)}`;
+        counter.textContent = formatted;
+        if (stageCounter) stageCounter.textContent = formatted;
+
+        thumbs.forEach((thumb, idx) => {
+          const isActive = idx === current;
+          thumb.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          thumb.classList.toggle('border-primary', isActive);
+          thumb.classList.toggle('ring-1', isActive);
+          thumb.classList.toggle('ring-primary', isActive);
+          thumb.classList.toggle('dark:border-dark-focus', isActive);
+          thumb.classList.toggle('dark:ring-dark-focus', isActive);
+          thumb.classList.toggle('border-border', !isActive);
+          thumb.classList.toggle('dark:border-dark-border', !isActive);
+        });
       };
+
       const navigate = (step: number) => {
-        current = (current + step + thumbs.length) % thumbs.length;
+        if (total <= 1) return;
+        current = (current + step + total) % total;
         update();
       };
-      thumbs.forEach((thumb, index) => thumb.addEventListener('click', () => {
-        current = index;
+
+      const openDialog = () => {
         update();
         dialog.showModal();
-      }));
+      };
+
+      thumbs.forEach((thumb, index) => {
+        thumb.addEventListener('click', () => {
+          current = index;
+          update();
+        });
+      });
+
+      stageTrigger?.addEventListener('click', openDialog);
+      openModalBtn?.addEventListener('click', openDialog);
+      gallery.querySelector('.app-gallery-stage-prev')?.addEventListener('click', () => navigate(-1));
+      gallery.querySelector('.app-gallery-stage-next')?.addEventListener('click', () => navigate(1));
+
       dialog.querySelector('.app-gallery-close')?.addEventListener('click', () => dialog.close());
       dialog.querySelector('.app-gallery-prev')?.addEventListener('click', () => navigate(-1));
       dialog.querySelector('.app-gallery-next')?.addEventListener('click', () => navigate(1));
+
       dialog.addEventListener('keydown', (event) => {
         if (event.key === 'ArrowLeft') { event.preventDefault(); navigate(-1); }
         if (event.key === 'ArrowRight') { event.preventDefault(); navigate(1); }
       });
-      dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+
+      update();
     });
   }
+
   document.addEventListener('astro:page-load', initGalleries);
   if (document.readyState !== 'loading') initGalleries();
 </script>
+
 <style>
-  .app-gallery-dialog::backdrop { background: rgb(4 12 18 / 83%); backdrop-filter: blur(7px); }
+  .app-gallery-dialog::backdrop {
+    background: rgb(12 12 14 / 84%);
+    backdrop-filter: blur(6px);
+  }
 </style>

@@ -480,4 +480,4 @@
 }
 
 /* Native hidden must override CSS display utilities used by filtered cards. */
-[data-devlog-topic][hidden], [data-devlog-archive][hidden] { display: none !important; }
+[data-devlog-topic][hidden], [data-devlog-archive][hidden], [data-app-card][hidden] { display: none !important; }
